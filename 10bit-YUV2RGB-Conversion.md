@@ -23,7 +23,9 @@
 
     clip range -1175 .. 2218
 
-# BT.709 10bit Limited Range conversion (It Seems AOSP is wrong? It uses BT.601?)
+# BT.709 10bit Limited Range conversion
+
+    (It Seems AOSP is wrong? It uses BT.601?)
 
     1.16438f,  0.00000f, 1.79274f, -0.97295f,
     1.16438f, -0.21325f, -0.53291f, 0.30148f,
