@@ -10,7 +10,7 @@
 
 ***
 
-* BT.601 Full Range YUV -> RGB Conversion
+# BT.601 Full Range YUV -> RGB Conversion
 
 ```
 
@@ -35,7 +35,7 @@ vec3 rgb = clamp(uColorTansform * yuv, 0.0, 1.0);
 
 ```
 
-* BT.601 Full Range RGB -> YUV Conversion
+# BT.601 Full Range RGB -> YUV Conversion
 
 ```
 Y' =   0 + (   0.299 * R') + (   0.587 * G') + (   0.114 * B')
