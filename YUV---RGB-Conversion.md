@@ -41,3 +41,7 @@ Both YUV and RGB are in range `[0.0, 1.0]`
 `Y' = Y - 0.0625;`
 `U' = U - 0.5;`
 `V' = V - 0.5;`
+
+# References:
+* https://cs.android.com/android/platform/superproject/+/master:frameworks/av/media/libstagefright/colorconversion/ColorConverter.cpp;l=668-670;drc=487adf977a50cac3929eba15fad0d0f461c7ff0f
+* https://hg.mozilla.org/mozilla-central/rev/529a9a8efae1
