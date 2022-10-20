@@ -1,4 +1,4 @@
-# BT.2020 Limited Range conversion
+# BT.2020 10Bit Limited Range conversion
 
     B = 1.168  *(Y - 64) + 2.148  *(U - 512)
     G = 1.168  *(Y - 64) - 0.652  *(V - 512) - 0.188  *(U - 512)
@@ -18,7 +18,7 @@
 
     clip range -1175 .. 2218
 
-# BT.709 Limited Range conversion
+# BT.709 10bit Limited Range conversion
 
     B = 1.164 * (Y - 64) + 2.018 * (U - 512)
     G = 1.164 * (Y - 64) - 0.813 * (V - 512) - 0.391 * (U - 512)
@@ -34,7 +34,7 @@
     clip range -1108 .. 2148
 
 
-# BT.601 Limited Range conversion
+# BT.601 10bit Limited Range conversion
 
 Both YUV and RGB are in range `[0.0, 1.0]`
 
