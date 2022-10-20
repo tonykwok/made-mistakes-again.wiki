@@ -1,5 +1,3 @@
-# Conversion Coefficients
-
 |Coefficients | BT. 601 | BT. 709 | BT.2020 |
 | --- | --- | --- | --- |
 | `Kr` | `0.299` | `0.2126` | `0.2627` |
