@@ -15,7 +15,7 @@ Here’s the problem: a lot of consumer-grade software is either not aware of th
 
 I’ve always just kinda dealt with it even if it annoyed me, but today it got reaaaaal bad. I usually encode videos using Adobe Media Encoder, which does a proper job (AFAIK) at using the proper transfer coefficients and whatnot. But unfortunately, a recent update broke some part of it and I had to fallback on a freeware x264 GUI. Check THIS out:
 
-image
+![image](https://tonykwok.github.io/archives/assets/images/bt601_vs_bt709_1.jpg)
 
 Look at the red pieces of armor. They are all nice and saturated, a good deep red. That’s the original RGB footage, in a nice losslessly compressed AVI.
 
@@ -31,14 +31,15 @@ I hate this.
 
 A good summary of the many forms this mess can take:
 
-image
+![image](https://tonykwok.github.io/archives/assets/images/bt601_vs_bt709_2.jpg)
 
 And guess what: there’s gonna be [BT.2020 for UHD content](https://href.li/?https://en.wikipedia.org/wiki/Rec._2020).
 
 Anyway, generally speaking:
 
-    Red too orange, green too dark? 601 is being decoded as 709.
-    Red too dark, green too yellowish? 709 is being decoded as 601.
+* **Red too orange, green too dark? 601 is being decoded as 709.**
+    
+* **Red too dark, green too yellowish? 709 is being decoded as 601.**
 
 What can you do about this?
 
