@@ -4,12 +4,12 @@ EDIT in mid 2019: apparently I’m pretty high up there in the Google rankings f
 
 —
 
-We’re in 2016 yet our computers insist on shipping with atrocious default video decoding settings. The first cardinal sin, which is immediately noticeable, is having a 16-235 range instead of 0-255. Blacks become grey, and pure white is slightly dim. VLC has had this problem for a while — it’s fixed now, but I would still recommend using [MPC-HC](https://href.li/?https://mpc-hc.org/) instead. nVidia’s drivers also happen to be set to 16-235 by default. It’s thankfully easy to fix.
+We’re in 2016 yet our computers insist on shipping with atrocious default video decoding settings. The first cardinal sin, which is immediately noticeable, is having a 16-235 range instead of 0-255. Blacks become grey, and pure white is slightly dim. VLC has had this problem for a while — it’s fixed now, but I would still recommend using [MPC-HC](https://mpc-hc.org/) instead. nVidia’s drivers also happen to be set to 16-235 by default. It’s thankfully easy to fix.
 image
 
 However, there is another issue which is the bane of my existence and which very few people have paid attention to because it’s hard to notice.
 
-[BT.601](https://href.li/?https://en.wikipedia.org/wiki/Rec._601) is a standard from 1982 which, among other things, defines how RGB color primaries get turned into the YCbCr channels used by modern codecs. [BT.709](https://href.li/?https://en.wikipedia.org/wiki/Rec._709) is a standard from 1990 which does the same thing, but the transfer coefficients are slightly different. And unlike its older counterpart, it was not thought of with standard definition in mind, but HD television.
+[BT.601](https://en.wikipedia.org/wiki/Rec._601) is a standard from 1982 which, among other things, defines how RGB color primaries get turned into the YCbCr channels used by modern codecs. [BT.709](https://en.wikipedia.org/wiki/Rec._709) is a standard from 1990 which does the same thing, but the transfer coefficients are slightly different. And unlike its older counterpart, it was not thought of with standard definition in mind, but HD television.
 
 Here’s the problem: a lot of consumer-grade software is either not aware of the difference between the two, or encodes and/or decodes with the wrong one. There are also assumptions being made; video tends to be decoded as 709 if it’s above 720 pixels in height, and 601 if below, regardless of the coefficients it was actually originally encoded with.
 
@@ -33,7 +33,7 @@ A good summary of the many forms this mess can take:
 
 ![image](https://tonykwok.github.io/archives/assets/images/bt601_vs_bt709_2.jpg)
 
-And guess what: there’s gonna be [BT.2020 for UHD content](https://href.li/?https://en.wikipedia.org/wiki/Rec._2020).
+And guess what: there’s gonna be [BT.2020 for UHD content](https://en.wikipedia.org/wiki/Rec._2020).
 
 Anyway, generally speaking:
 
