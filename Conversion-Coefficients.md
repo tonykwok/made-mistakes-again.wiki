@@ -75,7 +75,7 @@ b = (255/219)*y + (255/112)*u*(1-Kb) - (255*16/219 + 255*128/112*(1-Kb))
 
 As an example, the colors black, white and yellow will be computed in various color formats:
 
-In `RGB[0,255]` black is given by `r=0`, `g=0`, `b=0`. It follows that `R=0`, `G=0, `B=0`. Calculating the `Y`, `V` and `U` values using the `Rec.601` coefficients gives: `Y=0`, `V=0` and `U=0`. In `YUV[16,235]` this corresponds to `y=16`, `v=128`, `u=128`.
+In `RGB[0,255]` black is given by `r=0`, `g=0`, `b=0`. It follows that `R=0`, `G=0`, `B=0`. Calculating the `Y`, `V` and `U` values using the `Rec.601` coefficients gives: `Y=0`, `V=0` and `U=0`. In `YUV[16,235]` this corresponds to `y=16`, `v=128`, `u=128`.
 
 In `RGB[0,255]` white is given by `r=255`, `g=255`, `b=255`. It follows that `R=1`, `G=1`, `B=1`. Calculating the `Y`, `V` and `U` values using the `Rec.601` coefficients gives: `Y=1`, `V=0` and `U=0`. In `YUV[16,235]` this corresponds to `y=235`, `v=128`, `u=128`.
 
