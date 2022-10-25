@@ -1,8 +1,6 @@
-Retrieved from https://blog.maxofs2d.net/post/148346073513/bt601-vs-bt709
-
 EDIT in mid 2019: apparently I’m pretty high up there in the Google rankings for “bt 601 vs 709″, so, hi everyone! This whole thing is… still weird and arcane but hopefully this post (which really is more of a rant than anything else) does a decent job of explaining the basics of the issue. I might make a more proper article one day.
 
-—
+***
 
 We’re in 2016 yet our computers insist on shipping with atrocious default video decoding settings. The first cardinal sin, which is immediately noticeable, is having a 16-235 range instead of 0-255. Blacks become grey, and pure white is slightly dim. VLC has had this problem for a while — it’s fixed now, but I would still recommend using [MPC-HC](https://mpc-hc.org/) instead. nVidia’s drivers also happen to be set to 16-235 by default. It’s thankfully easy to fix.
 image
