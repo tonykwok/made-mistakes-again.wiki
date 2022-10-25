@@ -33,7 +33,7 @@ with `0.0 <= [Y, R, G, B] <= 1.0`, `-1.0 <= [U, V] <= 1.0` and `Kr + Kg + Kb = 1
 
 The following two conversions are implemented in AviSynth:
 
-1. `yuv[0, 255]` <-> `rgb[0, 255]` (`0 <= [r, g, b] <= 255`, `0 <= y <= 255`, 0 <= [u, v] <= 255`)
+1. `yuv[0, 255]` <-> `rgb[0, 255]` (`0 <= [r, g, b] <= 255`, `0 <= y <= 255`, `0 <= [u, v] <= 255`)
 
 Substituting `(Y,V,U,R,G,B)` in the equations above and multiplying with `127.5` and respectively `255` gives 
 
