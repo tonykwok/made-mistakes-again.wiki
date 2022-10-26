@@ -6,7 +6,13 @@
 https://video.stackexchange.com/questions/16840/ffmpeg-explicitly-tag-h-264-as-bt-601-rather-than-leaving-unspecified
 
 
-1. ColorSpace: sRGB, using built-in yuv2rgb csc (usually, `itu_601_full_range`)
+When recording camera preview stream uses GL and MediaCodec on Android:
+
+* Usually, the camera preview stream is BT.601
+
+* In OpenGL ES, samplerOESExternal also uses the BT.601 color matrix for YUV to RGB conversion
+
+So, here are the results when setting up MediaCodec with different COLOR_STANARDS:
 
 * MediaCode without setting COLOR_STANDARD to BT.709 (same as preview)
 
@@ -22,7 +28,7 @@ mdhd_Duration                            : 1932
 Codec configuration box                  : avcC
 ```
 
-* MediaCode and setting COLOR_STANDARD to BT.709 explicitly (softer than preview)
+* MediaCode and setting COLOR_STANDARD to BT.709 explicitly (RED becomes ORANGE)
 
 ```
 Color range                              : Limited
