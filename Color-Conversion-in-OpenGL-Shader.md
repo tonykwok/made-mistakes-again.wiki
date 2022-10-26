@@ -3,9 +3,9 @@
 ```
 // Kr = 0.299, Kg = 0.587, Kb = 0.114
 vec3 cscMatrix = vec3(
-    1,      1,        1,
-    0,     -0.344136, 1.772,
-    1.402, -0.714136, 0,
+        1,                       1,        1,
+        0,     -0.3441362862010221,        1.772,
+    1.402,     -0.7141362862010221,        0,
 };
 
 vec3 yuv = texture(...);
@@ -43,9 +43,9 @@ vec3 rgb = clamp(cscMatrix * yuv, 0.0, 1.0);
 ```
 // Kr = 0.2126, Kg = 0.7152, Kb = 0.0722
 vec3 cscMatrix = vec3(
-    1f,       1f,        1f,
-    0f,      -0.187321f, 1.8556f,
-    1.5748f, -0.468124f, 0.00000f,
+         1,                   1,      1,
+         0, -0.1873242729306487, 1.8556,
+    1.5748, -0.4681242729306488,      0,
 };
 
 vec3 yuv = texture(...);
@@ -76,7 +76,19 @@ vec3 rgb = clamp(cscMatrix * yuv, 0.0, 1.0);
 # BT.2020 Full Range YUV -> RGB Conversion
 
 ```
-TBC
+// Kr = 0.2627, Kg = 0.6870, Kb = 0.0593
+vec3 cscMatrix = vec3(
+         1,                   1,      1,
+         0, -0.1623974090247452, 1.8814,
+    1.4746, -0.5638681513828239,      0,
+};
+
+vec3 yuv = texture(...);
+yuv.r = yuv.r - 0.0;
+yuv.g = yuv.g - 0.5;
+yuv.b = yuv.b - 0.5;
+
+vec3 rgb = clamp(cscMatrix * yuv, 0.0, 1.0);
 ```
 
 # BT.2020 Limited Range YUV -> RGB Conversion (https://phabricator.services.mozilla.com/D25342)
