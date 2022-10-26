@@ -12,7 +12,7 @@ Both Luma (`Y`) samples and Chroma (`Cb`, `Cr`) samples should range from `0` to
 
 * For 12-bit-depth formats:
 
-Both Luma (`Y`) samples and Chroma (`Cb`, `Cr`) samples should range from `0` to `4096`, inclusive
+Both Luma (`Y`) samples and Chroma (`Cb`, `Cr`) samples should range from `0` to `4095`, inclusive
 
 # Limited Range
 
@@ -28,9 +28,19 @@ Chroma (`Cb`, `Cr`) samples should range from `16` to `240`, inclusive
 * For 10-bit-depth formats:
 
 Luma (`Y`) samples should range from `64` to `940`, inclusive
-Chroma (`Cb`, `Cr`) samples should range from `64` to `960`, inclusive. </p>
+Chroma (`Cb`, `Cr`) samples should range from `64` to `960`, inclusive.
 
 * For 12-bit-depth formats:
 
 Luma (`Y`) samples should range from `256` to `3760`, inclusive
-Chroma (`Cb`, `Cr`) samples should range from `256` to `3840`, inclusive. </p>
+Chroma (`Cb`, `Cr`) samples should range from `256` to `3840`, inclusive.
+
+***
+
+In summary, see the table below:
+
+| RANGE | DEPTH | Luma (`Y`) | Chroma (`Cb`, `Cr`) |
+| --- | --- | --- | --- |
+| FULL | `8` | `[0, 255]` | `[0, 255]` |
+| FULL | `10` | `[0, 1023]` | `[0, 1023]` |
+| FULL | `12` | `[0, 4095]` | `[0, 4095]` |
