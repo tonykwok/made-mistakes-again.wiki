@@ -107,3 +107,7 @@ yuv.b = yuv.b - 0.5004887585532747;
 
 vec3 rgb = clamp(cscMatrix * yuv, 0.0, 1.0);
 ```
+
+***
+
+[YUV-RGB.mac.txt](https://github.com/tonykwok/made-mistakes-again/files/9865225/YUV-RGB.mac.txt)
