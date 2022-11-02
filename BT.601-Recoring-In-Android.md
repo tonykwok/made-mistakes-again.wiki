@@ -63,7 +63,7 @@ mdhd_Duration                            : 1878
 Codec configuration box                  : avcC
 ```
 
-# `MediaCodec` without setting `COLOR_STANDARD` explicitly (BUT gamma is set to `2.4` in GLSL)
+* `MediaCodec` without setting `COLOR_STANDARD` explicitly (BUT gamma is set to `2.4` in GLSL)
 
 ```
 Color range                              : Limited
