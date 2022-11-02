@@ -68,14 +68,14 @@ Codec configuration box                  : avcC
 ***
 
 
-# `NTSC = SMPTE 170M = BT 601 525`
+* `NTSC = SMPTE 170M = BT 601 525`
 
-# `PAL = BT 470 BG = BT 601 625`
+* `PAL = BT 470 BG = BT 601 625`
 
 See https://video.stackexchange.com/questions/16840/ffmpeg-explicitly-tag-h-264-as-bt-601-rather-than-leaving-unspecified
 
 
-# Convert BT.601 RGB to BT.709 RGB (gamma corrected value)
+* Convert BT.601 RGB to BT.709 RGB (gamma corrected value)
 
 ```
 // Kr = 0.2126, Kg = 0.7152, Kb = 0.0722
