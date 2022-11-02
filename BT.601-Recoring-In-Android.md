@@ -1,18 +1,6 @@
-
-`NTSC = SMPTE 170M = BT 601 525`
-
-`PAL = BT 470 BG = BT 601 625`
-
-https://video.stackexchange.com/questions/16840/ffmpeg-explicitly-tag-h-264-as-bt-601-rather-than-leaving-unspecified
-
-
 When recording camera preview stream uses GL and MediaCodec on Android:
 
-* Usually, the camera preview stream is BT.601
-
-* In OpenGL ES, `samplerOESExternal` also uses the BT.601 color matrix for YUV to RGB conversion
-
-So, here are the results when setting up `MediaCodec` with different `COLOR_STANARDS` settings:
+# Case 1: Camera preview stream is BT.601
 
 * `MediaCodec` without setting `COLOR_STANDARD` to BT.709 (same as preview)
 
@@ -63,7 +51,9 @@ mdhd_Duration                            : 1878
 Codec configuration box                  : avcC
 ```
 
-* `MediaCodec` without setting `COLOR_STANDARD` explicitly (BUT gamma is set to `2.4` in GLSL)
+# Case 2: Camera preview stream is BT.709
+
+* `MediaCodec` without setting `COLOR_STANDARD` explicitly (RED becomes ORANGE)
 
 ```
 Color range                              : Limited
@@ -74,6 +64,16 @@ Matrix coefficients                      : BT.709
 matrix_coefficients_Original             : Identity
 Codec configuration box                  : avcC
 ```
+
+***
+
+
+# `NTSC = SMPTE 170M = BT 601 525`
+
+# `PAL = BT 470 BG = BT 601 625`
+
+See https://video.stackexchange.com/questions/16840/ffmpeg-explicitly-tag-h-264-as-bt-601-rather-than-leaving-unspecified
+
 
 # Convert BT.601 RGB to BT.709 RGB (gamma corrected value)
 
