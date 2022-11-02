@@ -2,7 +2,7 @@ When recording camera preview stream uses GL and MediaCodec on Android:
 
 # Case 1: Camera preview stream is BT.601
 
-* `MediaCodec` without setting `COLOR_STANDARD` to BT.709 (same as preview)
+* `MediaCodec` without setting `COLOR_STANDARD` explicitly (same as preview)
 
 ```
 Color range                              : Limited
