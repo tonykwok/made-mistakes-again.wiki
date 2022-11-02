@@ -14,7 +14,7 @@ When recording camera preview stream uses GL and MediaCodec on Android:
 
 So, here are the results when setting up MediaCodec with different COLOR_STANARDS:
 
-* MediaCode without setting COLOR_STANDARD to BT.709 (same as preview)
+* MediaCodec without setting COLOR_STANDARD to BT.709 (same as preview)
 
 ```
 Color range                              : Limited
@@ -28,7 +28,7 @@ mdhd_Duration                            : 1932
 Codec configuration box                  : avcC
 ```
 
-* MediaCode and setting COLOR_STANDARD to BT.709 explicitly (RED becomes ORANGE)
+* MediaCodec with COLOR_STANDARD being set to BT.709 explicitly (RED becomes ORANGE)
 
 ```
 Color range                              : Limited
@@ -38,7 +38,7 @@ Matrix coefficients                      : BT.709
 Codec configuration box                  : avcC
 ```
 
-* MediaCode and setting COLOR_STANDARD to BT.601 PAL explicitly （same as preview）
+* MediaCodec with COLOR_STANDARD being set to BT.601 PAL explicitly （same as preview）
 
 ```
 Color range                              : Limited
@@ -51,7 +51,7 @@ mdhd_Duration                            : 1900
 Codec configuration box                  : avcC
 ```
 
-* MediaCode and setting COLOR_STANDARD to BT.601 NTSC explicitly （same as preview）
+* MediaCodec with COLOR_STANDARD being to BT.601 NTSC explicitly （same as preview）
 
 ```
 Color range                              : Limited
