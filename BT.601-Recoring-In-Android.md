@@ -10,11 +10,11 @@ When recording camera preview stream uses GL and MediaCodec on Android:
 
 * Usually, the camera preview stream is BT.601
 
-* In OpenGL ES, samplerOESExternal also uses the BT.601 color matrix for YUV to RGB conversion
+* In OpenGL ES, `samplerOESExternal` also uses the BT.601 color matrix for YUV to RGB conversion
 
-So, here are the results when setting up MediaCodec with different COLOR_STANARDS:
+So, here are the results when setting up `MediaCodec` with different `COLOR_STANARDS` settings:
 
-* MediaCodec without setting COLOR_STANDARD to BT.709 (same as preview)
+* `MediaCodec` without setting `COLOR_STANDARD` to BT.709 (same as preview)
 
 ```
 Color range                              : Limited
@@ -28,7 +28,7 @@ mdhd_Duration                            : 1932
 Codec configuration box                  : avcC
 ```
 
-* MediaCodec with COLOR_STANDARD being set to BT.709 explicitly (RED becomes ORANGE)
+* `MediaCodec` with `COLOR_STANDARD` being set to BT.709 explicitly (RED becomes ORANGE)
 
 ```
 Color range                              : Limited
@@ -38,7 +38,7 @@ Matrix coefficients                      : BT.709
 Codec configuration box                  : avcC
 ```
 
-* MediaCodec with COLOR_STANDARD being set to BT.601 PAL explicitly （same as preview）
+* `MediaCodec` with `COLOR_STANDARD` being set to BT.601 PAL explicitly （same as preview）
 
 ```
 Color range                              : Limited
@@ -51,7 +51,7 @@ mdhd_Duration                            : 1900
 Codec configuration box                  : avcC
 ```
 
-* MediaCodec with COLOR_STANDARD being to BT.601 NTSC explicitly （same as preview）
+* `MediaCodec` with `COLOR_STANDARD` being to BT.601 NTSC explicitly （same as preview）
 
 ```
 Color range                              : Limited
@@ -60,6 +60,18 @@ Transfer characteristics                 : BT.709
 transfer_characteristics_Original        : BT.601
 Matrix coefficients                      : BT.601
 mdhd_Duration                            : 1878
+Codec configuration box                  : avcC
+```
+
+# `MediaCodec` without setting `COLOR_STANDARD` explicitly (BUT gamma is set to `2.4` in GLSL)
+
+```
+Color range                              : Limited
+Color primaries                          : BT.709
+Transfer characteristics                 : BT.709
+transfer_characteristics_Original        : BT.601
+Matrix coefficients                      : BT.709
+matrix_coefficients_Original             : Identity
 Codec configuration box                  : avcC
 ```
 
