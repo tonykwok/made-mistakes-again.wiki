@@ -97,12 +97,7 @@ Matrix coefficients                      : BT.601
 Codec configuration box                  : avcC
 ```
 
-
-
-
-
-
-* Convert BT.601 RGB to BT.709 RGB (gamma corrected value)
+### Solution
 
 ```
 // Kr = 0.2126, Kg = 0.7152, Kb = 0.0722
