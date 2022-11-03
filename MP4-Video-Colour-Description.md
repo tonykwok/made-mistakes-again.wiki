@@ -1,17 +1,17 @@
-### Step 1: Modify `colour_description` in `vui_parameters` to BT.709
+**Use `ffmpeg` to modify `colour_description` in `vui_parameters` to `BT.709`**
 
 `ffmpeg -y -i in.mp4 -map 0 -c copy -map_metadata 0 -bsf:v h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1 out.mp4
 `
 
-### Step 2: Use `mediainfo` to find the position of `colr` box in the mp4 box
+**Use `mediainfo` to find the position of `colr` box in the mp4 file**
 
 `mediainfo out2.mp4 --Details=1 | grep -iE -15 "colr|vui"`
 
-### Step 3: Use `ghex` to modify `colr` box in mp4
+**Use `ghex` to modify `colr` box in the mp4 file**
 
-each index occupied `2` bytes
+Note: every index occupied `2` bytes
 
-### ISO definitions
+**ISO definitions**
 
 https://developer.apple.com/library/archive/documentation/QuickTime/QTFF/QTFFChap3/qtff3.html#//apple_ref/doc/uid/TP40000939-CH205-125526
 
