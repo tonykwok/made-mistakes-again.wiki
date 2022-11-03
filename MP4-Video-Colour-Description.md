@@ -13,6 +13,8 @@ each index occupied `2` bytes
 
 ### ISO definitions
 
+https://developer.apple.com/library/archive/documentation/QuickTime/QTFF/QTFFChap3/qtff3.html#//apple_ref/doc/uid/TP40000939-CH205-125526
+
 | Standard | Primaries index | Transfer function index | Matrix index |
 | --- | --- | --- | --- |
 | `BT.601 PAL (625-line)` | `5` | `6` | `6` |
