@@ -1,4 +1,6 @@
-### When recording `BT.601` camera preview stream uses `GLES` and `MediaCodec` on Android:
+When records camera preview stream uses `GLES` and `MediaCodec` and saves as an `mp4` file on Android, during playback the color may be _incorrect_ if you did not set the `COLOR_STANDARD` correctly, for example:
+
+**1. Camera preview stream is BT.601**
 
 * `MediaCodec` without setting `COLOR_STANDARD` explicitly (same as preview)
 
@@ -49,7 +51,7 @@ mdhd_Duration                            : 1878
 Codec configuration box                  : avcC
 ```
 
-### When recording `BT.709` camera preview stream uses `GLES` and `MediaCodec` on Android:
+**2. Camera preview stream is BT.709**
 
 * `MediaCodec` without setting `COLOR_STANDARD` explicitly (RED becomes ORANGE)
 
@@ -97,7 +99,7 @@ Matrix coefficients                      : BT.601
 Codec configuration box                  : avcC
 ```
 
-### Solution
+**3. Solution**
 
 ```
 // Kr = 0.2126, Kg = 0.7152, Kb = 0.0722
