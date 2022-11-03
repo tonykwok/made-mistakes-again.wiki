@@ -1,0 +1,21 @@
+### Step 1: Modify `colour_description` in `vui_parameters` to BT.709
+
+`ffmpeg -y -i in.mp4 -map 0 -c copy -map_metadata 0 -bsf:v h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1 out.mp4
+`
+
+### Step 2: Use `mediainfo` to find the position of `colr` box in the mp4 box
+
+`mediainfo out2.mp4 --Details=1 | grep -iE -15 "colr|vui"`
+
+### Step 3: Use `ghex` to modify `colr` box in mp4
+
+each index occupied `2` bytes
+
+### ISO definitions
+
+| Standard | Primaries index | Transfer function index | Matrix index |
+| --- | --- | --- | --- |
+| `BT.601 PAL (625-line)` | `5` | `6` | `6` |
+| `BT.601 NTSC (525-line)` | `6` | `6` | `6` |
+| `BT.709` | `1` | `1` | `1` |
+
