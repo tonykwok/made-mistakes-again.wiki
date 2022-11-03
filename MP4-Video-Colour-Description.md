@@ -15,7 +15,7 @@ Note: every index occupied `2` bytes
 
 https://developer.apple.com/library/archive/documentation/QuickTime/QTFF/QTFFChap3/qtff3.html#//apple_ref/doc/uid/TP40000939-CH205-125526
 
-| Standard | Primaries index | Transfer function index | Matrix index |
+| colour_description | colour_primaries | transfer_characteristics | matrix_coefficients |
 | --- | --- | --- | --- |
 | `BT.601 PAL (625-line)` | `5` | `6` | `6` |
 | `BT.601 NTSC (525-line)` | `6` | `6` | `6` |
