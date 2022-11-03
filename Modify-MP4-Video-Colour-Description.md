@@ -19,3 +19,10 @@ each index occupied `2` bytes
 | `BT.601 NTSC (525-line)` | `6` | `6` | `6` |
 | `BT.709` | `1` | `1` | `1` |
 
+***
+
+* `NTSC = SMPTE 170M = BT 601 525`
+
+* `PAL = BT 470 BG = BT 601 625`
+
+See https://video.stackexchange.com/questions/16840/ffmpeg-explicitly-tag-h-264-as-bt-601-rather-than-leaving-unspecified
