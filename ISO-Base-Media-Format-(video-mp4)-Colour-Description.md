@@ -1,4 +1,4 @@
-**avcC box structure**
+### `avcC` box structure
 
 <pre>
 -------
@@ -95,19 +95,50 @@
 10A0D56              matrix_coefficients:       6 (0x06) - (8 bits) - BT.601       // 24, 25, 26, 27, 28, 29, 30, 31
 10A0D57            chroma_loc_info_present_flag: No                                // 32
 -------
-</pre>
 
-**avcC box example**:
 
-```
          video_full_range_flag   
                   |
 10A0D54 6A  0110 101,0  // the last bit is 0
 10A0D55 0C  0000 110,0  0000 0110 -> 6 BT.601 NTSC
 10A0D56 0C  0000 110,0  0000 0110 -> 6 BT.601
 10A0D57 0C  0000 110,0  0000 0110 -> 6 BT.601
-```
+</pre>
 
+### `colr` box structure
+
+<pre>
+-------
++ 4
+10A0D69         Header (8 bytes)
+10A0D69          Size:                          19 (0x00000013)
+-------
++ 4
+10A0D6D          Name:                          colr
+-------
++ 4
+10A0D71         Color parameter type:           nclx
+-------
++ 2
+10A0D75         Primaries index:                0 (0x0000) - 
+-------
++ 2
+10A0D77         Transfer function index:        6 (0x0006) - BT.601
+-------
++ 2
+10A0D79         Matrix index:                   0 (0x0000) - Identity
+-------
++ 1
+10A0D7B         full_range_flag:                No
+-------
+10A0D7C        BitRate (20 bytes)
+10A0D7C         Header (8 bytes)
+10A0D7C          Size:                          20 (0x00000014)
+10A0D80          Name:                          btrt
+10A0D84         bufferSizeDB:                   0 (0x00000000)
+10A0D88         maxBitrate:                     12977087 (0x00C603BF)
+10A0D8C         avgBitrate:                     12977087 (0x00C603BF)
+</pre>
 
 **Use `ffmpeg` to modify `colour_description` in `vui_parameters` to `BT.709`**
 
