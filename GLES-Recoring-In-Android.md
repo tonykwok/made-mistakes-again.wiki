@@ -1,18 +1,18 @@
-When recording `BT.601` camera preview stream uses `GLES` and `MediaCodec` on Android:
+### When recording `BT.601` camera preview stream uses `GLES` and `MediaCodec` on Android:
 
 * `MediaCodec` without setting `COLOR_STANDARD` explicitly (same as preview)
 
-```
+<pre>
 Color range                              : Limited
 Color primaries                          : BT.709
 colour_primaries_Original                : BT.601 PAL
 Transfer characteristics                 : BT.709
 transfer_characteristics_Original        : BT.601
 Matrix coefficients                      : BT.709
-matrix_coefficients_Original             : BT.470 System B/G
+matrix_coefficients_Original             : BT.470 System B/G <i>(equivalent to BT.601)</i>
 mdhd_Duration                            : 1932
 Codec configuration box                  : avcC
-```
+</pre>
 
 * `MediaCodec` with `COLOR_STANDARD` being set to BT.709 explicitly (RED becomes ORANGE)
 
@@ -26,16 +26,16 @@ Codec configuration box                  : avcC
 
 * `MediaCodec` with `COLOR_STANDARD` being set to BT.601 PAL explicitly （same as preview）
 
-```
+<pre>
 Color range                              : Limited
 Color primaries                          : BT.601 PAL
 Transfer characteristics                 : BT.709
 transfer_characteristics_Original        : BT.601
 Matrix coefficients                      : BT.601
-matrix_coefficients_Original             : BT.470 System B/G
+matrix_coefficients_Original             : BT.470 System B/G <i>(equivalent to BT.601)</i>
 mdhd_Duration                            : 1900
 Codec configuration box                  : avcC
-```
+</pre>
 
 * `MediaCodec` with `COLOR_STANDARD` being to BT.601 NTSC explicitly （same as preview）
 
@@ -49,14 +49,57 @@ mdhd_Duration                            : 1878
 Codec configuration box                  : avcC
 ```
 
-***
+### When recording `BT.709` camera preview stream uses `GLES` and `MediaCodec` on Android:
+
+* `MediaCodec` without setting `COLOR_STANDARD` explicitly (RED becomes ORANGE)
+
+```
+Color range                              : Limited
+Color primaries                          : BT.709
+Transfer characteristics                 : BT.709
+transfer_characteristics_Original        : BT.601
+Matrix coefficients                      : BT.709
+matrix_coefficients_Original             : Identity
+Codec configuration box                  : avcC
+```
+
+* `MediaCodec` with `COLOR_STANDARD` being set to BT.709 explicitly (RED becomes ORANGE)
+
+```
+Color range                              : Limited
+Color primaries                          : BT.709
+Transfer characteristics                 : BT.709
+Matrix coefficients                      : BT.709
+mdhd_Duration                            : 4650
+Codec configuration box                  : avcC
+
+```
+
+* `MediaCodec` with `COLOR_STANDARD` being set to BT.601 APL explicitly (same as preview)
+
+```
+Color range                              : Limited
+Color primaries                          : BT.601 PAL
+Transfer characteristics                 : BT.709
+transfer_characteristics_Original        : BT.601
+Matrix coefficients                      : BT.601
+Codec configuration box                  : avcC
+```
+
+* `MediaCodec` with `COLOR_STANDARD` being set to BT.601 NTSC explicitly (same as preview)
+
+```
+Color range                              : Limited
+Color primaries                          : BT.601 NTSC
+Transfer characteristics                 : BT.709
+transfer_characteristics_Original        : BT.601
+Matrix coefficients                      : BT.601
+Codec configuration box                  : avcC
+```
 
 
-* `NTSC = SMPTE 170M = BT 601 525`
 
-* `PAL = BT 470 BG = BT 601 625`
 
-See https://video.stackexchange.com/questions/16840/ffmpeg-explicitly-tag-h-264-as-bt-601-rather-than-leaving-unspecified
 
 
 * Convert BT.601 RGB to BT.709 RGB (gamma corrected value)
