@@ -1,6 +1,13 @@
 **Use `ffmpeg` to modify `colour_description` in `vui_parameters` to `BT.709`**
 
+* H.264
+
 `ffmpeg -y -i in.mp4 -map 0 -c copy -map_metadata 0 -bsf:v h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1 out.mp4
+`
+
+* H.265
+
+`ffmpeg -y -i in.mp4 -map 0 -c copy -map_metadata 0 -bsf:v hevc_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1 out.mp4
 `
 
 **Use `mediainfo` to find the position of `colr` box in the mp4 file**
