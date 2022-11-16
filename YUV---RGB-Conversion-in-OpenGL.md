@@ -20,7 +20,7 @@ yuv.g = 0.5 - (0.168736 * rgb.r) - (0.331264 * rgb.g) + (     0.5 * rgb.b)
 yuv.b = 0.5 + (     0.5 * rgb.r) - (0.418688 * rgb.g) - (0.081312 * rgb.b)
 ```
 
-# BT.601 Limited Range YUV <-> RGB Conversion (https://phabricator.services.mozilla.com/D25342)
+# BT.601 Limited Range YUV -> RGB Conversion (https://phabricator.services.mozilla.com/D25342)
 
 ```
 // Kr = 0.299, Kg = 0.587, Kb = 0.114
@@ -38,7 +38,7 @@ yuv.b = yuv.b - 0.5019607843137255;
 vec3 rgb = clamp(cscMatrix * yuv, 0.0, 1.0);
 ```
 
-# BT.709 Full Range YUV <-> RGB Conversion
+# BT.709 Full Range YUV -> RGB Conversion
 
 ```
 // Kr = 0.2126, Kg = 0.7152, Kb = 0.0722
