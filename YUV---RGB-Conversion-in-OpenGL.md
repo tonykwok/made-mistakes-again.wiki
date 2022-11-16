@@ -13,14 +13,16 @@ yuv.r = yuv.r - 0.0;
 yuv.g = yuv.g - 0.5;
 yuv.b = yuv.b - 0.5;
 
+// full-range
 vec3 rgb = clamp(cscMatrix * yuv, 0.0, 1.0);
 
-yuv.r = 0.0 + (   0.299 * rgb.r) + (   0.587 * rgb.g) + (   0.114 * rgb.b)
-yuv.g = 0.5 - (0.168736 * rgb.r) - (0.331264 * rgb.g) + (     0.5 * rgb.b)
-yuv.b = 0.5 + (     0.5 * rgb.r) - (0.418688 * rgb.g) - (0.081312 * rgb.b)
+// full-range
+yuv.r = 0.0 + (0.299 * rgb.r)              + (0.587 * rgb.g)              + (0.114 * rgb.b)
+yuv.g = 0.5 - (0.1687358916478555 * rgb.r) - (0.3312641083521445 * rgb.g) + (0.5 * rgb.b)
+yuv.b = 0.5 + (0.5 * rgb.r)                - (0.4186875891583452 * rgb.g) - (0.08131241084165478 * rgb.b)
 ```
 
-# BT.601 Limited Range YUV -> RGB Conversion (https://phabricator.services.mozilla.com/D25342)
+# BT.601 Limited Range YUV <-> RGB Conversion (https://phabricator.services.mozilla.com/D25342)
 
 ```
 // Kr = 0.299, Kg = 0.587, Kb = 0.114
@@ -36,6 +38,11 @@ yuv.g = yuv.g - 0.5019607843137255;
 yuv.b = yuv.b - 0.5019607843137255;
 
 vec3 rgb = clamp(cscMatrix * yuv, 0.0, 1.0);
+
+// limited-range
+yuv.r = 0.06274509803921569 + (0.2567882352941176 * rgb.r) + (0.5041294117647059 * rgb.g) + (0.09790588235294118 * rgb.b)
+yuv.g = 0.5019607843137255  - (0.1482229008985084 * rgb.r) - (0.2909927853760014 * rgb.g) + (0.4392156862745098 * rgb.b)
+yuv.b = 0.5019607843137255  + (0.4392156862745098 * rgb.r) - (0.3677883136136052 * rgb.g) - (0.07142737266090459 * rgb.b)
 ```
 
 # BT.709 Full Range YUV -> RGB Conversion
