@@ -22,7 +22,7 @@ yuv.g = 0.5 - (0.1687358916478555 * rgb.r) - (0.3312641083521445 * rgb.g) + (0.5
 yuv.b = 0.5 + (0.5 * rgb.r)                - (0.4186875891583452 * rgb.g) - (0.08131241084165478 * rgb.b)
 ```
 
-# BT.601 Limited Range YUV <-> RGB Conversion (https://phabricator.services.mozilla.com/D25342)
+# BT.601 Limited Range YUV <-> RGB Conversion
 
 ```
 // Kr = 0.299, Kg = 0.587, Kb = 0.114
@@ -63,7 +63,7 @@ yuv.b = yuv.b - 0.5;
 vec3 rgb = clamp(cscMatrix * yuv, 0.0, 1.0);
 ```
 
-# BT.709 Limited Range YUV -> RGB Conversion (https://phabricator.services.mozilla.com/D25342)
+# BT.709 Limited Range YUV -> RGB Conversion
 
 ```
 const mat3 cscMatrix = mat3(
@@ -98,7 +98,7 @@ yuv.b = yuv.b - 0.5;
 vec3 rgb = clamp(cscMatrix * yuv, 0.0, 1.0);
 ```
 
-# BT.2020 Limited Range YUV -> RGB Conversion (https://phabricator.services.mozilla.com/D25342)
+# BT.2020 Limited Range YUV -> RGB Conversion
 
 ```
 const mat3 cscMatrix = mat3(
@@ -116,5 +116,7 @@ vec3 rgb = clamp(cscMatrix * yuv, 0.0, 1.0);
 ```
 
 ***
+
+[Mozilla/Firefox](https://phabricator.services.mozilla.com/D25342)
 
 [YUV-RGB.mac (Maxima Algebra System)](https://github.com/tonykwok/made-mistakes-again/files/9865225/YUV-RGB.mac.txt)
