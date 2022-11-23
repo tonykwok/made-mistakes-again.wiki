@@ -120,3 +120,5 @@ vec3 rgb = clamp(cscMatrix * yuv, 0.0, 1.0);
 [Mozilla/Firefox](https://phabricator.services.mozilla.com/D25342)
 
 [YUV-RGB.mac (Maxima Algebra System)](https://github.com/tonykwok/made-mistakes-again/files/9865225/YUV-RGB.mac.txt)
+
+[T-REC-H.Sup18-201710-I!!PDF-E-1.pdf](https://github.com/tonykwok/made-mistakes-again/files/10072473/T-REC-H.Sup18-201710-I.PDF-E-1.pdf)
