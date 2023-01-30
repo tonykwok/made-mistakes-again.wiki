@@ -231,16 +231,65 @@ Display Rotation | Phone (Natural Orientation = Portrait) | Laptop (Natural Orie
 180 | ![A portrait-shaped image with the bugdroid's head pointed downwards](https://user-images.githubusercontent.com/1168857/215472117-d7a90bd7-6d0b-4527-a594-75f99fa12eb7.png) | ![A landscape-shaped image with the bugdroid's head pointed downwards](https://user-images.githubusercontent.com/1168857/215472222-750fcdaa-c0be-4533-b6d9-6f8f39485107.png)
 270 | ![A portrait-shaped image with the bugdroid's head pointed to the left](https://user-images.githubusercontent.com/1168857/215472395-c530ef4a-4c9f-4558-b307-2a9f6363f760.png) | ![A landscape-shaped image with the bugdroid's head pointed to the left](https://user-images.githubusercontent.com/1168857/215472537-54783643-1f5a-4d6b-b756-d67a977b547f.png)
 
+#### Layout
 
+Layout is a bit tricky for the case of TextureView. It has been previously suggested to use a transformation matrix for TextureView, but that method does not work for all devices. We suggest that you follow the steps described here instead.
 
+The 3-step process to correctly layout previews on a TextureView:
 
+1. Set the size of the TextureView to be identical to the preview size chosen.
 
+2. Scale the potentially stretched TextureView back to the original dimensions of the preview.
 
+3. Rotate the TextureView by `displayRotation` counterclockwise.
 
+Suppose you have a phone with a display rotation of 90 degrees.
 
+![Illustration of a phone with a display rotation of 90 degrees, and an object](https://user-images.githubusercontent.com/1168857/215473166-bf501bdd-07b4-47c4-ae61-720b7d871a04.png)
 
+**1. Set the size of the TextureView to be identical to the preview size chosen**
 
+Suppose the preview size you chose is `previewWidth × previewHeight` where `previewWidth > previewHeight` (sensor output is landscape-shaped by nature). When configuring a capture session, one should call [SurfaceTexture#setDefaultBufferSize(int width, height)⁠](https://developer.android.com/reference/android/graphics/SurfaceTexture#setDefaultBufferSize(int,%20int)) to specify the preview size (`previewWidth × previewHeight`).
 
+Before calling `setDefaultBufferSize`, it’s important that you **also set the size of the TextureView to be** `previewWidth × previewHeight` with [View#setLayoutParams(android.view.ViewGroup.LayoutParams)⁠](https://developer.android.com/reference/android/view/View#setLayoutParams(android.view.ViewGroup.LayoutParams)). The reason for this is that TextureView calls `SurfaceTexture#setDefaultBufferSize(int width, height)` with its measured width and height. If the size of the TextureView is not explicitly set beforehand, it can cause a race condition. This is mitigated by explicitly setting the size of the TextureView first.
+
+Now the TextureView may not match the dimensions of the source. In the case of phones, the source is portrait-shaped, yet the TextureView is landscape-shaped owing to the layoutParams you just set. This would result in a stretched previews, as illustrated below,
+
+![Image illustration of a portrait-shaped preview stretched to fit inside a TextureView of the same size of the preview size chosen](https://user-images.githubusercontent.com/1168857/215474048-f1ce3780-fe74-475a-9688-925a0328fc43.png)
+
+**2. Scale the potentially stretched TextureView back to the original dimensions of the preview**
+
+Consider the following to scale the stretched preview back to the dimensions of the source.
+
+Dimensions of the source (`sourceWidth × sourceHeight`) is:
+
+* `previewHeight × previewWidth`, if the natural orientation is portrait or reverse-portrait (sensor orientation is 90 or 270 degrees)
+
+* `previewWidth × previewHeight`, if the natural orientation is landscape or reverse-landscape (sensor orientation is 0 or 180 degrees)
+
+Fix stretching by utilizing [View#setScaleX(float)⁠](https://developer.android.com/reference/android/view/View#setScaleX(float)) and [View#setScaleY(float)⁠](https://developer.android.com/reference/android/view/View#setScaleY(float))
+
+* setScaleX(`sourceWidth / previewWidth`)
+
+* setScaleY(`sourceHeight / previewHeight`)
+
+![Image illustration showing the procedure of the stretched preview being scaled back to its original dimensions](https://user-images.githubusercontent.com/1168857/215474485-8d9f5637-e136-42cc-9777-c923d6689b0b.png)
+
+**3. Rotate the preview by `displayRotation` counterclockwise**
+
+As previously mentioned, you should rotate the preview by `displayRotation` counterclockwise to compensate for display rotation.
+
+You can do this by [View#setRotation(float)⁠](https://developer.android.com/reference/android/view/View#setRotation(float))
+
+* setRotation(`-displayRotation`), since it does a clockwise rotation.
+
+![Image illustration showing the procedure of the preview being rotated to match to the display orientation of the device](https://user-images.githubusercontent.com/1168857/215475049-f1a6f9ff-0c99-429e-9e4a-b3482257b4c5.png)
+
+#### Sample
+
+* [PreviewView⁠](https://developer.android.com/reference/androidx/camera/view/PreviewView) from [camerax⁠](https://developer.android.com/training/camerax) in [Jetpack⁠](https://developer.android.com/android/jetpack) handles TextureView layout as described above. It configures the transformation with [PreviewCorrector⁠](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-master-dev:camera/camera-view/src/main/java/androidx/camera/view/preview/transform/PreviewCorrector.java).
+
+**Note**: If you have previously used transformation matrix for TextureView in your code, the preview may not look right on a naturally-landscape device like Chromebooks. Likely your transformation matrix incorrectly assumes the sensor orientation to be 90 or 270 degrees. You may refer to this [commit⁠](https://github.com/android/camera-samples/commit/3d1a254eb018a51ff39ae78d39a9e9e7942a027b) on GitHub for a workaround, but we highly recommend that you migrate your app to use the method described here instead.
 
 ***
 https://chromeos.dev/en/android/camera-orientation
