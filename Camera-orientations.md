@@ -63,5 +63,66 @@ In Android, apps can use TextureView or SurfaceView to display their camera prev
 
 ### Display Rotation
 
+Display rotation is formally defined by the rotation of the drawn graphics on the screen, which is the opposite direction of the physical rotation of the device from its natural orientation. The following sections assume display rotations are all multiples of 90. If you retrieve the display rotation by its absolute degrees, round it up to the closest of {0, 90, 180, 270}.
+
+“Display orientation” below refers to whether a device is physically held in a landscape or portrait position and is distinct from “display rotation”.
+
+Suppose you rotate the devices by 90 degrees counterclockwise from their previous positions as demonstrated in the figure below:
+
+![90-deg display rotation illustration with a phone, a laptop and an object from the observer side](https://user-images.githubusercontent.com/1168857/215451449-c3d57845-0266-4963-94b0-5fb8de4ff1dc.png)
+
+Assuming the output buffers are already rotated based on the sensor orientation, you would then have the following output buffers:
+
+| Phone | Laptop |
+|---|---|
+| ![Image illustration before display rotation is accounted for on a phone](https://user-images.githubusercontent.com/1168857/215451947-d1a1d515-b267-4c28-89db-b10ccd1f7adc.png) | ![Image illustration before display rotation is accounted for on a laptop](https://user-images.githubusercontent.com/1168857/215452047-455532aa-2863-4323-be51-c401d1023ae4.png) |
+
+If the display rotation is stored in the variable displayRotation, to get the correct image, you should rotate the output buffers by displayRotation counterclockwise.
+
+For front cameras, display rotation acts on the image buffers in the opposite direction relative to the screen. If you’re dealing with a front camera, you should rotate the buffers by displayRotatation clockwise.
+
+#### Caveats
+
+Display rotation measures the counterclockwise rotation of the device. This isn’t true for all orientation/rotation APIs.
+
+For example,
+
+* If you use [Display#getRotation()⁠](https://developer.android.com/reference/android/view/Display#getRotation()), you’d be getting the counterclockwise rotation as mentioned in this article.
+
+* If you use [OrientationEventListener#onOrientationChanged(int)⁠](https://developer.android.com/reference/android/view/OrientationEventListener.html#onOrientationChanged(int)), you’d be getting the clockwise rotation instead.
+
+The important thing to note here is that display rotation is relative to natural orientation. For instance, if you physically rotate a phone by 90 or 270 degrees, you’d get a landscape-shaped screen. In comparison, you’d get a portrait-shaped screen if you rotate a laptop by the same amount. Apps should always keep this in mind and never make assumptions about the natural orientation of a device.
+
+#### Examples
+
+Let’s use the previous figures to illustrate what the orientations and rotations are.
+
+![Combined orientation illustration with a phone and a laptop unrotated, and an object](https://user-images.githubusercontent.com/1168857/215452671-d7e5ce2d-a6db-4438-9738-cc53873f25ea.png)
+
+
+
+Phone | Laptop
+-- | --
+Natural Orientation = Portrait | Natural Orientation = Landscape
+Sensor Orientation = 90 | Sensor Orientation = 0
+Display Rotation = 0 | Display Rotation = 0
+Display Orientation = Portrait | Display Orientation = Landscape
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ***
 https://chromeos.dev/en/android/camera-orientation
