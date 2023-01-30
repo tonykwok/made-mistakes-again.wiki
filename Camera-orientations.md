@@ -13,7 +13,8 @@ Handling orientations in Android camera apps is tricky and needs to take the fol
 * Display rotation: How much the device is physically rotated from the natural orientation.
     
 * Viewfinder size: The size of the viewfinder used for displaying the camera preview.
-    Image size output by the camera.
+
+* Image size output by the camera.
 
 These factors combined introduce a large number of possible UI and preview configurations for camera apps. This document is meant to demonstrate how developers can navigate these and correctly handle camera orientations in Android apps.
 
@@ -107,13 +108,63 @@ Sensor Orientation = 90 | Sensor Orientation = 0
 Display Rotation = 0 | Display Rotation = 0
 Display Orientation = Portrait | Display Orientation = Landscape
 
+![Combined orientation illustration with a phone and a laptop with a display rotation of 90 degrees, and an object](https://user-images.githubusercontent.com/1168857/215453710-6ec38ec4-baff-4bdc-932a-43e18c7bebde.png)
 
+Phone | Laptop
+-- | --
+Natural Orientation = Portrait | Natural Orientation = Landscape
+Sensor Orientation = 90 | Sensor Orientation = 0
+Display Rotation = 90 | Display Rotation = 90
+Display Orientation = Landscape | Display Orientation = Portrait
 
+### Viewfinder Size
 
+Apps should always resize the viewfinder based on the orientation, rotation, and screen resolution. In general, apps should make the orientation of the viewfinder identical to the current display orientation. In other words, apps should align the long edge of the viewfinder with the long edge of the screen.
 
+### Image Output Size by Camera
 
+When choosing the image output size for the preview, you should choose a size that is equal to or just bigger than the size of the Viewfinder whenever possible. You generally don’t want output buffers to be scaled up which would cause pixelation. You also don’t want to choose a size that’s too large which could reduce performance and use more battery.
 
+## JPEG Orientation
 
+Let’s start off with a common situation - capturing a JPEG photo. In the camera2 API, you can pass [JPEG_ORIENTATION⁠](https://developer.android.com/reference/android/hardware/camera2/CaptureRequest#JPEG_ORIENTATION) in the capture request to specify how much you want your output JPEGs to be rotated clockwise.
+
+A quick recap of what we mentioned above:
+
+* To handle sensor orientation, you need to rotate the image buffer by `sensorOrientation` clockwise.
+
+* To handle display rotation, you need to rotate a buffer by `displayRotation` counterclockwise for back cameras, clockwise for front cameras.
+
+Adding the 2 factors up, the amount you want to rotate clockwise is
+
+* `sensorOrientation - displayRotation` for back cameras.
+
+*  `sensorOrientation + displayRotation` for front cameras.
+
+You can see the sample code for this logic in the [JPEG_ORIENTATION documentation⁠](https://developer.android.com/reference/android/hardware/camera2/CaptureRequest#JPEG_ORIENTATION). Note that `deviceOrientation` in the documentation’s sample code is using the clockwise rotation of the device. Hence the signs for display rotation are reversed.
+
+## Preview
+
+What about the camera preview? There are 2 main ways an app can display a camera preview: [SurfaceView](https://chromeos.dev/en/android/camera-orientation#surfaceview) and TextureView. They each require different approaches to handle orientation correctly.
+
+### SurfaceView
+
+SurfaceView is generally recommended for camera previews provided that you don’t need to process or animate the preview buffers. It’s more performant and less resource-demanding than TextureView.
+
+SurfaceView is also relatively easier to lay out. You only need to worry about the aspect ratio of the SurfaceView you’re displaying the camera preview on.
+
+#### Source
+
+Underneath SurfaceView, the Android platform rotates output buffers to match the `display orientation` of the device. In other words, it accounts for both the `sensor orientation` and the `display rotation`. To put it even simpler, when our display is currently landscape, we’ll get a preview that is also landscape and vice versa.
+
+You can see that illustrated below. The important thing to keep in mind here is that display rotation alone does not determine the orientation of the source.
+
+Display Rotation | Phone (Natural Orientation = Portrait) | Laptop (Natural Orientation = Landscape)
+-- | -- | --
+  0 | ![A portrait-shaped image with the bugdroid's head pointed upwards](https://user-images.githubusercontent.com/1168857/215455955-e44bfd36-502e-49d5-b4cb-5cbef0958bc5.png) | ![A landscape-shaped image with the bugdroid's head pointed upwards](https://user-images.githubusercontent.com/1168857/215456024-54f42852-ef9b-492e-8ca5-0c777c7b0531.png)
+ 90 |  |
+180 |  |
+280 |  |
 
 
 
