@@ -47,15 +47,15 @@ Consider the following scene:
 
 From the camera sensor’s perspective, you would see the following:
 
-| Phone | Laptop |
-|---|---|
-| ![Image illustration from looking through the back camera sensor on a phone](https://user-images.githubusercontent.com/1168857/215449650-04c86761-b8c7-44fe-b8d5-6da00c3815e9.png) | ![Image illustration from looking through the back camera sensor on a laptop](https://user-images.githubusercontent.com/1168857/215449735-12de8938-386c-4e07-a4f1-00f61296d14e.png) |
+Phone | Laptop
+-- | --
+![Image illustration from looking through the back camera sensor on a phone](https://user-images.githubusercontent.com/1168857/215449650-04c86761-b8c7-44fe-b8d5-6da00c3815e9.png) | ![Image illustration from looking through the back camera sensor on a laptop](https://user-images.githubusercontent.com/1168857/215449735-12de8938-386c-4e07-a4f1-00f61296d14e.png)
 
 Because sensor orientation is usually 90 or 270 degrees on phones, without accounting for sensor orientation, the images you would get would look like this:
 
-| Phone | Laptop |
-|---|---|
-| ![Image illustration from looking through the back camera sensor on a phone](https://user-images.githubusercontent.com/1168857/215450386-7dd24e78-25f8-4df2-8960-f391329fe294.png) | ![Image illustration from looking through the back camera sensor on a laptop](https://user-images.githubusercontent.com/1168857/215450436-47d9a9c8-635f-4412-be9d-b6893cf15ff6.png) |
+Phone | Laptop
+-- | --
+![Image illustration from looking through the back camera sensor on a phone](https://user-images.githubusercontent.com/1168857/215450386-7dd24e78-25f8-4df2-8960-f391329fe294.png) | ![Image illustration from looking through the back camera sensor on a laptop](https://user-images.githubusercontent.com/1168857/215450436-47d9a9c8-635f-4412-be9d-b6893cf15ff6.png)
 
 Suppose the counterclockwise sensor orientation is stored in the variable sensorOrientation. To compensate for sensor orientation, you need to **rotate the output buffers** by `sensorOrientation` **clockwise** to bring the orientation back in alignment with the natural orientation of the device.
 
@@ -73,9 +73,9 @@ Suppose you rotate the devices by 90 degrees counterclockwise from their previou
 
 Assuming the output buffers are already rotated based on the sensor orientation, you would then have the following output buffers:
 
-| Phone | Laptop |
-|---|---|
-| ![Image illustration before display rotation is accounted for on a phone](https://user-images.githubusercontent.com/1168857/215451947-d1a1d515-b267-4c28-89db-b10ccd1f7adc.png) | ![Image illustration before display rotation is accounted for on a laptop](https://user-images.githubusercontent.com/1168857/215452047-455532aa-2863-4323-be51-c401d1023ae4.png) |
+Phone | Laptop
+-- | --
+![Image illustration before display rotation is accounted for on a phone](https://user-images.githubusercontent.com/1168857/215451947-d1a1d515-b267-4c28-89db-b10ccd1f7adc.png) | ![Image illustration before display rotation is accounted for on a laptop](https://user-images.githubusercontent.com/1168857/215452047-455532aa-2863-4323-be51-c401d1023ae4.png)
 
 If the display rotation is stored in the variable displayRotation, to get the correct image, you should rotate the output buffers by displayRotation counterclockwise.
 
@@ -98,7 +98,6 @@ The important thing to note here is that display rotation is relative to natural
 Let’s use the previous figures to illustrate what the orientations and rotations are.
 
 ![Combined orientation illustration with a phone and a laptop unrotated, and an object](https://user-images.githubusercontent.com/1168857/215452671-d7e5ce2d-a6db-4438-9738-cc53873f25ea.png)
-
 
 
 Phone | Laptop
