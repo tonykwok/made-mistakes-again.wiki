@@ -45,6 +45,23 @@ Consider the following scene:
 
 ![A scene with a cute Android figurine (bugdroid)](https://user-images.githubusercontent.com/1168857/215448758-126c068b-d354-4a1a-aad1-5e1f4437993d.png)
 
+From the camera sensor’s perspective, you would see the following:
+
+| Phone | Laptop |
+|---|---|
+| ![Image illustration from looking through the back camera sensor on a phone](https://user-images.githubusercontent.com/1168857/215449650-04c86761-b8c7-44fe-b8d5-6da00c3815e9.png) | ![Image illustration from looking through the back camera sensor on a laptop](https://user-images.githubusercontent.com/1168857/215449735-12de8938-386c-4e07-a4f1-00f61296d14e.png) |
+
+Because sensor orientation is usually 90 or 270 degrees on phones, without accounting for sensor orientation, the images you would get would look like this:
+
+| Phone | Laptop |
+|---|---|
+| ![Image illustration from looking through the back camera sensor on a phone](https://user-images.githubusercontent.com/1168857/215450386-7dd24e78-25f8-4df2-8960-f391329fe294.png) | ![Image illustration from looking through the back camera sensor on a laptop](https://user-images.githubusercontent.com/1168857/215450436-47d9a9c8-635f-4412-be9d-b6893cf15ff6.png) |
+
+Suppose the counterclockwise sensor orientation is stored in the variable sensorOrientation. To compensate for sensor orientation, you need to **rotate the output buffers** by `sensorOrientation` **clockwise** to bring the orientation back in alignment with the natural orientation of the device.
+
+In Android, apps can use TextureView or SurfaceView to display their camera preview. Both can handle sensor orientation if apps use them correctly. We’ll detail how you should account for sensor orientation in the following sections.
+
+### Display Rotation
 
 ***
 https://chromeos.dev/en/android/camera-orientation
