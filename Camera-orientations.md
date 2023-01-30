@@ -199,6 +199,37 @@ The other case, as you may have figured, is when the activity is “narrower” 
 
 In this case, you want to fit the source and viewfinder into the activity like so:
 
+![Illustration of an activity whose aspect ratio is less than the aspect ratio of the viewfinder inside](https://user-images.githubusercontent.com/1168857/215471160-08c5f08a-c0a2-404b-bd60-22c461a7d435.png)
+
+You should make the width of the viewfinder match the width of the activity (as opposed to height in the previous case) while making the aspect ratio of the viewfinder identical to the aspect ratio of the source. Pseudo code:
+
+    viewfinderWidth = activityWidth;
+    viewfinderHeight = activityWidth / aspectRatioSource;
+
+#### Clipping sample
+
+[AutoFitSurfaceView.kt (github)⁠](https://github.com/android/camera-samples/blob/153d2d203118dacbd2afeb53b2e8be489677ed98/Common/src/main/java/com/example/android/camera2/common/AutoFitSurfaceView.kt#L52-L74) from the Camera2 samples overrides SurfaceView and handles mismatched aspect ratios by using an image that is equal to or “just bigger” than the activity in both dimensions and then clips content that overflows. This is useful for apps that want the preview to cover the entire activity or to completely fill a view of fixed dimensions, without distorting the image.
+
+#### Caveat
+
+The sample above tries to maximize the screen real estate by making the preview just bigger than the activity so that no space is left unfilled. This relies on the fact that the overflowing parts get clipped by the parent layout (or ViewGroup) by default. The behavior is consistent with RelativeLayout and LinearLayout but NOT with [ConstraintLayout⁠](https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintLayout). A ConstraintLayout might resize the children Views to make them fit inside the layout, which would break the intended “center-crop” effect and cause stretched previews. You can refer to this [commit⁠](https://github.com/android/camera-samples/pull/281) as a reference.
+
+### TextureView
+
+TextureView gives maximum control over the content of the camera preview, but it carries a performance cost. It also requires more work to get the camera preview displayed just right.
+
+#### Source
+
+Underneath TextureView, the Android platform rotates the output buffers according to the sensor orientation to match the **natural orientation** of the device. While TextureView handles **sensor orientation**, it does not, however, handle display rotations. It simply aligns the output buffers with the natural orientation of the device, which means you’ll need to handle display rotations yourself.
+
+You can see that illustrated below. Try rotating the figures by their corresponding display rotation, you’ll actually get the same figures in SurfaceView.
+
+Display Rotation | Phone (Natural Orientation = Portrait) | Laptop (Natural Orientation = Landscape)
+-- | -- | --
+  0 | ![A portrait-shaped image with the bugdroid's head pointed upwards](https://user-images.githubusercontent.com/1168857/215471581-071840d2-b9d5-4e8d-960f-7abc975b2ecb.png) | ![A landscape-shaped image with the bugdroid's head pointed upwards](https://user-images.githubusercontent.com/1168857/215471691-2bd354e2-340f-4f24-9429-df2f61331589.png)
+ 90 | ![A portrait-shaped image with the bugdroid's head pointed to the right](https://user-images.githubusercontent.com/1168857/215471872-8788f785-2b60-4356-ac14-b432ed8f9412.png) | ![A landscape-shaped image with the bugdroid's head pointed to the right](https://user-images.githubusercontent.com/1168857/215472006-cbe62610-88a3-41cc-a485-4bae6cd21ec8.png)
+180 | ![A portrait-shaped image with the bugdroid's head pointed downwards](https://user-images.githubusercontent.com/1168857/215472117-d7a90bd7-6d0b-4527-a594-75f99fa12eb7.png) | ![A landscape-shaped image with the bugdroid's head pointed downwards](https://user-images.githubusercontent.com/1168857/215472222-750fcdaa-c0be-4533-b6d9-6f8f39485107.png)
+270 | ![A portrait-shaped image with the bugdroid's head pointed to the left](https://user-images.githubusercontent.com/1168857/215472395-c530ef4a-4c9f-4558-b307-2a9f6363f760.png) | ![A landscape-shaped image with the bugdroid's head pointed to the left](https://user-images.githubusercontent.com/1168857/215472537-54783643-1f5a-4d6b-b756-d67a977b547f.png)
 
 
 
