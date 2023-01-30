@@ -162,9 +162,46 @@ You can see that illustrated below. The important thing to keep in mind here is 
 Display Rotation | Phone (Natural Orientation = Portrait) | Laptop (Natural Orientation = Landscape)
 -- | -- | --
   0 | ![A portrait-shaped image with the bugdroid's head pointed upwards](https://user-images.githubusercontent.com/1168857/215455955-e44bfd36-502e-49d5-b4cb-5cbef0958bc5.png) | ![A landscape-shaped image with the bugdroid's head pointed upwards](https://user-images.githubusercontent.com/1168857/215456024-54f42852-ef9b-492e-8ca5-0c777c7b0531.png)
- 90 |  |
-180 |  |
-280 |  |
+ 90 | ![A landscape-shaped image with the bugdroid's head pointed upwards](https://user-images.githubusercontent.com/1168857/215456508-66b7b7fd-d895-47dc-aefb-5a0f96f38f3e.png) | ![A portrait-shaped image with the bugdroid's head pointed upwards](https://user-images.githubusercontent.com/1168857/215456653-66c9d753-f33a-46ba-ba57-f6f3593af978.png)
+180 | ![A portrait-shaped image with the bugdroid's head pointed upwards](https://user-images.githubusercontent.com/1168857/215458034-6cd128b2-8788-46ec-b059-2bc7a272fd0e.png) | ![A landscape-shaped image with the bugdroid's head pointed upwards](https://user-images.githubusercontent.com/1168857/215458315-1e6f725f-7e72-417a-8487-9ea92676f25b.png)
+280 | ![A landscape-shaped image with the bugdroid's head pointed upwards](https://user-images.githubusercontent.com/1168857/215458769-3b0263b1-90e8-4a6d-b3cd-06bd84ad00be.png) | ![A portrait-shaped image with the bugdroid's head pointed upwards](https://user-images.githubusercontent.com/1168857/215459022-aade46bb-180b-4c6f-a578-216af00a2349.png)
+
+#### Layout
+
+As you can see, SurfaceView already handles some of the tricky things for us. But you now need to consider the size of the viewfinder, or how big you want your preview on the screen. SurfaceView automatically scales the source buffer to fit its dimensions. You need to make sure the aspect ratio of the viewfinder is identical to that of the sourcebuffer. For instance, If you try to fit a portrait-shaped preview into a landscape-shaped SurfaceView, you’ll get something distorted like this:
+
+![Image illustration showing a stretched bugdroid as a result of fitting a portrait-shaped preview into a landscape-shaped viewfinder](https://user-images.githubusercontent.com/1168857/215460129-d7b59a25-129d-4644-837c-b3cfbad895e1.png)
+
+You generally want the **aspect ratio (i.e., width/height) of the viewfinder to be identical to the aspect ratio of the source**. If you don’t want to clip the image in the viewfinder - cutting off some of the pixels to fix the display, there are 2 cases to consider, when `aspectRatioActivity` is greater than `aspectRatioSource` and when it’s less than or equal to `aspectRatioSource`
+
+`aspectRatioActivity > aspectRatioSource`
+
+You can think of the case as the activity being “wider”. Below we consider an example where you have a 16:9 activity and a 4:3 source.
+
+    aspectRatioActivity = 16/9 ≈ 1.78
+    aspectRatioSource = 4/3 ≈ 1.33
+
+First you want your viewfinder to be 4:3 as well. Then you want to fit the source and viewfinder into the activity like so:
+
+![Illustration of an activity whose aspect ratio is greater than the aspect ratio of the viewfinder inside](https://user-images.githubusercontent.com/1168857/215462357-f1288da6-0cef-4e45-b7ad-9ea20ac4f5d3.png)
+
+In this case, you should make the height of the viewfinder match the height of the activity while making the aspect ratio of the viewfinder identical to the aspect ratio of the source. Very simple pseudo code to demonstrate:
+
+    viewfinderHeight = activityHeight;
+    viewfinderWidth = activityHeight * aspectRatioSource;
+
+`aspectRatioActivity ≤ aspectRatioSource`
+
+The other case, as you may have figured, is when the activity is “narrower” or “taller”. Let’s reuse the example above, except that in the example below you rotate the device by 90 degrees, making the activity 9:16 and the source 3:4.
+
+    aspectRatioActivity = 9/16 = 0.5625
+    aspectRatioSource = 3/4 = 0.75
+
+In this case, you want to fit the source and viewfinder into the activity like so:
+
+
+
+
 
 
 
