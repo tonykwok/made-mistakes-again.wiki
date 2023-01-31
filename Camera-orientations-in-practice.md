@@ -188,12 +188,12 @@ If the underlying buffer has a crop associated with it, the transformation will 
 `rotateZ360: [ 1.0,  0.0, 0.0, 0.0,  0.0,  1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]`
 
 
-Facing | Camera Sensor orientation<sup>*</sup> | Device natural orientation | SurfaceTexture transform matrix | Comments
+Facing | Camera Sensor orientation<sup><b>*</b></sup> | Device natural orientation | SurfaceTexture transform matrix | Comments
 -- | -- | -- | -- | --
  BACK |  `90` | `portrait` | 0.0, -1.0, 0.0, 0.0,<br/>-1.0, 0.0, 0.0, 0.0,<br/>0.0, 0.0, 1.0, 0.0,<br/>1.0, 1.0, 0.0, 1.0 | `Matrix.rotateM(identity, 0, -90, 0, 0, 1)` (rotate 90 degree clockwise, but gl api require counterclockwise)
-FRONT | `270*` | `portrait` | 0.0, -1.0, 0.0, 0.0,<br/>1.0, 0.0, 0.0, 0.0,<br/>0.0, 0.0, 1.0, 0.0,<br/>0.0, 1.0, 0.0, 1.0 | `Matrix.rotateM(identity, 0, -90, 0, 0, 1)`
- BACK |   `0*` | `landscape` | TODO | TODO
-FRONT | `180*` | `landscape` | TODO | TODO
+FRONT | `270` | `portrait` | 0.0, -1.0, 0.0, 0.0,<br/>1.0, 0.0, 0.0, 0.0,<br/>0.0, 0.0, 1.0, 0.0,<br/>0.0, 1.0, 0.0, 1.0 | `Matrix.rotateM(identity, 0, -90, 0, 0, 1)`
+ BACK |   `0` | `landscape` | TODO | TODO
+FRONT | `180` | `landscape` | TODO | TODO
 
-*According to [Android 10 Compatibility Definition 7.5.5 Camera Orientation⁠](https://source.android.com/compatibility/android-cdd#7_5_5_camera_orientation), front and rear-facing cameras "**MUST be oriented so that the long dimension of the camera aligns with the screen’s long dimension.**".
+<b>*</b>According to [Android 10 Compatibility Definition 7.5.5 Camera Orientation⁠](https://source.android.com/compatibility/android-cdd#7_5_5_camera_orientation), front and rear-facing cameras "**MUST be oriented so that the long dimension of the camera aligns with the screen’s long dimension.**".
 
