@@ -190,8 +190,8 @@ If the underlying buffer has a crop associated with it, the transformation will 
 
 Facing | Camera Sensor orientation<sup><b>*</b></sup> | Device natural orientation | SurfaceTexture#getTransformMatrxi | Comments
 -- | -- | -- | -- | --
- BACK |  `90` | `portrait` | <pre>[ 0.0, -1.0,  0.0,  0.0,<br/>-1.0,  0.0,  0.0,  0.0,<br/> 0.0,  0.0,  1.0,  0.0,<br/> 1.0,  1.0,  0.0,  1.0]</pre> | <pre>Matrix.translateM(matrix, 0, 0.5f, 0.5f, 0);<br/>Matrix.rotateM(matrix, 0, 270, 0, 0, 1);<br/>Matrix.translateM(matrix, 0, -0.5f, -0.5f, 0);</pre>
-FRONT | `270` | `portrait` | <pre>[ 0.0, -1.0,  0.0,  0.0,<br/> 1.0,  0.0,  0.0,  0.0,<br/> 0.0,  0.0,  1.0,  0.0,<br/> 0.0,  1.0,  0.0,  1.0]</pre> | <pre>Matrix.translateM(matrix, 0, 0.5f, 0.5f, 0);<br/>Matrix.rotateM(matrix, 0, 270, 0, 0, 1);<br/>Matrix.translateM(matrix, 0, -0.5f, -0.5f, 0);</pre>
+ BACK |  `90` | `portrait` | <pre>[0.0, -1.0,  0.0,  0.0,<br/>-1.0,  0.0,  0.0,  0.0,<br/> 0.0,  0.0,  1.0,  0.0,<br/> 1.0,  1.0,  0.0,  1.0]</pre> | <pre>Matrix.translateM(matrix, 0, 0.5f, 0.5f, 0);<br/>Matrix.rotateM(matrix, 0, 270, 0, 0, 1);<br/>Matrix.translateM(matrix, 0, -0.5f, -0.5f, 0);</pre>
+FRONT | `270` | `portrait` | <pre>[0.0, -1.0,  0.0,  0.0,<br/> 1.0,  0.0,  0.0,  0.0,<br/> 0.0,  0.0,  1.0,  0.0,<br/> 0.0,  1.0,  0.0,  1.0]</pre> | <pre>Matrix.translateM(matrix, 0, 0.5f, 0.5f, 0);<br/>Matrix.rotateM(matrix, 0, 270, 0, 0, 1);<br/>Matrix.translateM(matrix, 0, -0.5f, -0.5f, 0);</pre>
  BACK |   `0` | `landscape` | TODO | TODO
 FRONT | `180` | `landscape` | TODO | TODO
 
