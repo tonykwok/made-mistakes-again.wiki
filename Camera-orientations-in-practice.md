@@ -1,8 +1,4 @@
-## Camera Sensor Orientaion
-
-According to [Android 10 Compatibility Definition 7.5.5 Camera Orientation⁠](https://source.android.com/compatibility/android-cdd#7_5_5_camera_orientation), front and rear-facing cameras "**MUST be oriented so that the long dimension of the camera aligns with the screen’s long dimension.**".
-
-### Camera API1
+## Camera API1
 
 * `android.hardware.Camera.CameraInfo.orientaton`
 
@@ -49,7 +45,7 @@ Starting from API level 14, this method can be called when preview is active.
 
 Note: </b>Before API level 24, the default value for orientation is 0. Starting in API level 24, the default orientation will be such that applications in forced-landscape mode will have correct preview orientation, which may be either a default of 0 or 180. Applications that operate in portrait mode or allow for changing orientation must still call this method after each orientation change to ensure correct preview display in all cases.
 
-### Camera API2
+## Camera API2
 
 * `public static final Key<Integer> SENSOR_ORIENTATION = new Key<Integer>("android.sensor.orientation", int.class);`
 
@@ -179,7 +175,7 @@ The matrix is stored in **column-major** order so that it may be passed directly
 
 If the underlying buffer has a crop associated with it, the transformation will also include a slight scale to cut off a 1-texel border around the edge of the crop. This ensures that when the texture is bilinear sampled that no texels outside of the buffer's valid region are accessed by the GPU, avoiding any sampling artifacts when scaling.
 
-### Examples
+## Examples
 
 `  identity: [ 1.0,  0.0, 0.0, 0.0,  0.0,  1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]`
 
@@ -192,10 +188,12 @@ If the underlying buffer has a crop associated with it, the transformation will 
 `rotateZ360: [ 1.0,  0.0, 0.0, 0.0,  0.0,  1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]`
 
 
-Facing | Camera Sensor orientation | Device natural orientation | SurfaceTexture transform matrix | Comments
+Facing | Camera Sensor orientation<sup>*</sup> | Device natural orientation | SurfaceTexture transform matrix | Comments
 -- | -- | -- | -- | --
- BACK |  `90` (CTS requires) | `portrait` | 0.0, -1.0, 0.0, 0.0,<br/>-1.0, 0.0, 0.0, 0.0,<br/>0.0, 0.0, 1.0, 0.0,<br/>1.0, 1.0, 0.0, 1.0 | `Matrix.rotateM(identity, 0, -90, 0, 0, 1)` (rotate 90 degree clockwise, but gl api require counterclockwise)
-FRONT | `270` (CTS requires) | `portrait` | 0.0, -1.0, 0.0, 0.0,<br/>1.0, 0.0, 0.0, 0.0,<br/>0.0, 0.0, 1.0, 0.0,<br/>0.0, 1.0, 0.0, 1.0 | `Matrix.rotateM(identity, 0, -90, 0, 0, 1)`
- BACK |   `0` (CTS requires) | `landscape` | TODO | TODO
-FRONT | `180` (CTS requires) | `landscape` | TODO | TODO
+ BACK |  `90` | `portrait` | 0.0, -1.0, 0.0, 0.0,<br/>-1.0, 0.0, 0.0, 0.0,<br/>0.0, 0.0, 1.0, 0.0,<br/>1.0, 1.0, 0.0, 1.0 | `Matrix.rotateM(identity, 0, -90, 0, 0, 1)` (rotate 90 degree clockwise, but gl api require counterclockwise)
+FRONT | `270*` | `portrait` | 0.0, -1.0, 0.0, 0.0,<br/>1.0, 0.0, 0.0, 0.0,<br/>0.0, 0.0, 1.0, 0.0,<br/>0.0, 1.0, 0.0, 1.0 | `Matrix.rotateM(identity, 0, -90, 0, 0, 1)`
+ BACK |   `0*` | `landscape` | TODO | TODO
+FRONT | `180*` | `landscape` | TODO | TODO
+
+*According to [Android 10 Compatibility Definition 7.5.5 Camera Orientation⁠](https://source.android.com/compatibility/android-cdd#7_5_5_camera_orientation), front and rear-facing cameras "**MUST be oriented so that the long dimension of the camera aligns with the screen’s long dimension.**".
 
