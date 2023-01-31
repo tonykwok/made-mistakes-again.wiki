@@ -197,16 +197,3 @@ Facing | Camera Sensor orientation | Device natural orientation | SurfaceTexture
  BACK |  `90` | `portrait` | 0.0, -1.0, 0.0, 0.0,<br/>-1.0, 0.0, 0.0, 0.0,<br/>0.0, 0.0, 1.0, 0.0,<br/>1.0, 1.0, 0.0, 1.0 | `Matrix.rotateM(identity, 0, -90, 0, 0, 1)` (rotate 90 degree clockwise, but gl api require counterclockwise)
 FRONT | `270` | `portrait` | 0.0, -1.0, 0.0, 0.0,<br/>1.0, 0.0, 0.0, 0.0,<br/>0.0, 0.0, 1.0, 0.0,<br/>0.0, 1.0, 0.0, 1.0 | `Matrix.rotateM(identity, 0, -90, 0, 0, 1)`
 
-### Notes
-
-1. Rotates matrix `m` in place by angle `a` (in degrees) around the axis (`x`, `y`, `z`).
-
-* `android.opengl.Matrix.rotateM(float[] m, int mOffset, float a, float x, float y, float z)`
-
-2. Translates matrix `m` by `x`, `y`, and `z` in place.
-
-* `android.opengl.Matrix.translateM(float[] m, int mOffset, float x, float y, float z)`
-
-3. Scales matrix `m` in place by `sx`, `sy`, and `sz`.
-
-* `android.opengl.Matrix.scaleM(float[] m, int mOffset, float x, float y, float z)`
