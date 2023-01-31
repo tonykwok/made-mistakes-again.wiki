@@ -197,3 +197,5 @@ FRONT | `180` | `landscape` | TODO | TODO
 
 <b>*</b>According to [Android 10 Compatibility Definition 7.5.5 Camera Orientation⁠](https://source.android.com/compatibility/android-cdd#7_5_5_camera_orientation), front and rear-facing cameras "**MUST be oriented so that the long dimension of the camera aligns with the screen’s long dimension.**".
 
+<b>*</b>If you **look from the positive end towards the origin of the axis** the **positive rotation is counter-clockwise**.
+
