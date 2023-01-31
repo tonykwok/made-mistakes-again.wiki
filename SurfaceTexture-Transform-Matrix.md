@@ -18,7 +18,7 @@ If the underlying buffer has a crop associated with it, the transformation will 
 
 Facing | Camera Sensor orientation | Device natural orientation | SurfaceTexture transform matrix | Comments
 -- | -- | -- | -- | --
- BACK |  `90` | `portrait` | 0.0, -1.0, 0.0, 0.0,<br> -1.0,  0.0, 0.0, 0.0,<br>0.0,  0.0, 1.0, 0.0,<br>1.0, 1.0, 0.0, 1.0 | `Matrix.rotateM(identity, 0, 90, 0, 0, 1)`
+ BACK |  `90` | `portrait` | 0.0, -1.0, 0.0, 0.0,<br> -1.0,  0.0, 0.0, 0.0,<br>0.0,  0.0, 1.0, 0.0,<br>1.0, 1.0, 0.0, 1.0 | `Matrix.rotateM(identity, 0, -90, 0, 0, 1)`
 FRONT | `270` | `portrait` | ``
 
 ### Notes
