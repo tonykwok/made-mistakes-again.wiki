@@ -1,5 +1,6 @@
+## Source
 
-* `SurfaceTexture.getTransformMatrix(float[])`
+`SurfaceTexture.getTransformMatrix(float[])`
 
 Retrieve the 4x4 texture coordinate transform matrix associated with the texture image set by the most recent call to `SurfaceTexture.updateTexImage`.
 
@@ -9,13 +10,31 @@ The matrix is stored in **column-major** order so that it may be passed directly
 
 If the underlying buffer has a crop associated with it, the transformation will also include a slight scale to cut off a 1-texel border around the edge of the crop. This ensures that when the texture is bilinear sampled that no texels outside of the buffer's valid region are accessed by the GPU, avoiding any sampling artifacts when scaling.
 
-## Examples
+## Example 1
 
 Facing | Camera Sensor orientation<sup><b>*</b></sup> | Device natural orientation | SurfaceTexture TransformMatrix (column-major) | Comments
 -- | -- | -- | -- | --
  BACK |  `90` | `portrait` | <pre> 0.0, -1.0,  0.0,  1.0,<br/>-1.0,  0.0,  0.0,  1.0,<br/> 0.0,  0.0,  1.0,  0.0,<br/> 0.0,  0.0,  0.0,  1.0</pre> | <pre>Matrix.setIdentityM(matrix, 0);<br/>Matrix.translateM(matrix, 0, 1f, 1f, 0);<br/>Matrix.scaleM(matrix, 0, 1, -1, 1);<br/>Matrix.rotateM(matrix, 0, 90, 0, 0, 1);</pre>
+
+
+
+
+## Example 2
+
+Facing | Camera Sensor orientation<sup><b>*</b></sup> | Device natural orientation | SurfaceTexture TransformMatrix (column-major) | Comments
+-- | -- | -- | -- | --
 FRONT | `270` | `portrait` | <pre> 0.0,  1.0,  0.0,  0.0,<br/>-1.0,  0.0,  0.0,  1.0,<br/> 0.0,  0.0,  1.0,  0.0,<br/> 0.0,  0.0,  0.0,  1.0</pre> | <pre>Matrix.setIdentityM(matrix, 0);<br/>Matrix.translateM(matrix, 0, 0, 1, 0);<br/>Matrix.rotateM(matrix, 0, 270, 0, 0, 1);<br/>Matrix.translateM(matrix, 0, -0.5f, -0.5f, 0);</pre>
+
+## Example 3
+
+Facing | Camera Sensor orientation<sup><b>*</b></sup> | Device natural orientation | SurfaceTexture TransformMatrix (column-major) | Comments
+-- | -- | -- | -- | --
  BACK |   `0` | `landscape` | TODO | TODO
+
+## Example 4
+
+Facing | Camera Sensor orientation<sup><b>*</b></sup> | Device natural orientation | SurfaceTexture TransformMatrix (column-major) | Comments
+-- | -- | -- | -- | --
 FRONT | `180` | `landscape` | TODO | TODO
 
 <b>*</b>According to [Android 10 Compatibility Definition 7.5.5 Camera Orientation⁠](https://source.android.com/compatibility/android-cdd#7_5_5_camera_orientation), front and rear-facing cameras "**MUST be oriented so that the long dimension of the camera aligns with the screen’s long dimension.**".
