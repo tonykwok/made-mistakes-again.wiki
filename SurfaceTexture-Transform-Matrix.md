@@ -16,7 +16,7 @@ Remember that you are transforming the _texture coordinates_, not the _texture i
 
 ![image](https://user-images.githubusercontent.com/1168857/216802592-7cbe9e78-1176-4eb6-92f6-cd8c33e7eaa3.png)
 
-![image](https://user-images.githubusercontent.com/1168857/216802606-cbbb77a0-0271-478f-a5c8-3de507eff83d.png)
+![image](https://user-images.githubusercontent.com/1168857/216802664-277c0730-a531-4cf6-a00e-0b2235a9f407.png)
 
 ## Example 1
 
