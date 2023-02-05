@@ -12,7 +12,7 @@ If the underlying buffer has a crop associated with it, the transformation will 
 
 ## Caveat
 
-Remember that you are transforming the _texture coordinates_, not the _texture image_. Transforming the texture image forward is the same as transforming the texture coordinates backwards.
+Remember that you are transforming the **texture coordinates**, not the **texture image**. Transforming the texture image forward is the same as transforming the texture coordinates backwards.
 
 ![image](https://user-images.githubusercontent.com/1168857/216802592-7cbe9e78-1176-4eb6-92f6-cd8c33e7eaa3.png)
 
@@ -26,13 +26,25 @@ Facing | Camera Sensor orientation<sup><b>*</b></sup> | Device natural orientati
 
 ![txf90](https://user-images.githubusercontent.com/1168857/216814961-d10d5ae3-bc64-4ace-a23f-a33820f0f092.png)
 
+1. What you see in viewfinder
+
+2. Camera sensor output image
+
+3. load the output image as texture
+
+4. translate the texture coordinates `(s, t)` from `(0, 0)` to `(1, 1)`
+
+5. flip vertically
+
+6. rotate 90 degrees counter-clockwise 
+
 ## Example 2
 
 Facing | Camera Sensor orientation<sup><b>*</b></sup> | Device natural orientation | SurfaceTexture TransformMatrix (column-major) | Comments
 -- | -- | -- | -- | --
 FRONT | `270` | `portrait` | <pre> 0.0,  1.0,  0.0,  0.0,<br/>-1.0,  0.0,  0.0,  1.0,<br/> 0.0,  0.0,  1.0,  0.0,<br/> 0.0,  0.0,  0.0,  1.0</pre> | <pre>Matrix.setIdentityM(matrix, 0);<br/>Matrix.translateM(matrix, 0, 0, 1, 0);<br/>Matrix.rotateM(matrix, 0, 270, 0, 0, 1);</pre>
 
-
+![image](https://user-images.githubusercontent.com/1168857/216817250-c787a1c7-5b40-4426-9ef5-e6f0981648fa.png)
 
 ## Example 3
 
