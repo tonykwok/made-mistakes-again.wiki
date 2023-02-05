@@ -10,6 +10,14 @@ The matrix is stored in **column-major** order so that it may be passed directly
 
 If the underlying buffer has a crop associated with it, the transformation will also include a slight scale to cut off a 1-texel border around the edge of the crop. This ensures that when the texture is bilinear sampled that no texels outside of the buffer's valid region are accessed by the GPU, avoiding any sampling artifacts when scaling.
 
+## Caveat
+
+Remember that you are transforming the _texture coordinates_, not the _texture image_. Transforming the texture image forward is the same as transforming the texture coordinates backwards.
+
+![image](https://user-images.githubusercontent.com/1168857/216802592-7cbe9e78-1176-4eb6-92f6-cd8c33e7eaa3.png)
+
+![image](https://user-images.githubusercontent.com/1168857/216802606-cbbb77a0-0271-478f-a5c8-3de507eff83d.png)
+
 ## Example 1
 
 Facing | Camera Sensor orientation<sup><b>*</b></sup> | Device natural orientation | SurfaceTexture TransformMatrix (column-major) | Comments
