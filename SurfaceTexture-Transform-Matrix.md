@@ -16,8 +16,7 @@ Facing | Camera Sensor orientation<sup><b>*</b></sup> | Device natural orientati
 -- | -- | -- | -- | --
  BACK |  `90` | `portrait` | <pre> 0.0, -1.0,  0.0,  1.0,<br/>-1.0,  0.0,  0.0,  1.0,<br/> 0.0,  0.0,  1.0,  0.0,<br/> 0.0,  0.0,  0.0,  1.0</pre> | <pre>Matrix.setIdentityM(matrix, 0);<br/>Matrix.translateM(matrix, 0, 1f, 1f, 0);<br/>Matrix.scaleM(matrix, 0, 1, -1, 1);<br/>Matrix.rotateM(matrix, 0, 90, 0, 0, 1);</pre>
 
-
-
+![tfx90](https://user-images.githubusercontent.com/1168857/216801602-926e5fbb-44b3-4a36-835c-c13b2ef73da4.png)
 
 ## Example 2
 
