@@ -30,7 +30,9 @@ Facing | Camera Sensor orientation<sup><b>*</b></sup> | Device natural orientati
 
 Facing | Camera Sensor orientation<sup><b>*</b></sup> | Device natural orientation | SurfaceTexture TransformMatrix (column-major) | Comments
 -- | -- | -- | -- | --
-FRONT | `270` | `portrait` | <pre> 0.0,  1.0,  0.0,  0.0,<br/>-1.0,  0.0,  0.0,  1.0,<br/> 0.0,  0.0,  1.0,  0.0,<br/> 0.0,  0.0,  0.0,  1.0</pre> | <pre>Matrix.setIdentityM(matrix, 0);<br/>Matrix.translateM(matrix, 0, 0, 1, 0);<br/>Matrix.rotateM(matrix, 0, 270, 0, 0, 1);<br/>Matrix.translateM(matrix, 0, -0.5f, -0.5f, 0);</pre>
+FRONT | `270` | `portrait` | <pre> 0.0,  1.0,  0.0,  0.0,<br/>-1.0,  0.0,  0.0,  1.0,<br/> 0.0,  0.0,  1.0,  0.0,<br/> 0.0,  0.0,  0.0,  1.0</pre> | <pre>Matrix.setIdentityM(matrix, 0);<br/>Matrix.translateM(matrix, 0, 0, 1, 0);<br/>Matrix.rotateM(matrix, 0, 270, 0, 0, 1);</pre>
+
+
 
 ## Example 3
 
