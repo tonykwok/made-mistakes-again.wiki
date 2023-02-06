@@ -27,34 +27,34 @@ Remember that you are transforming the **texture coordinates**, not the **textur
 
 ## Examples
 
-Facing | Camera Sensor orientation<sup><b>[1](#note1)</b></sup> | Device natural orientation | Texture transforming matrix<sup><b>[2](#note2)</b></sup> | Matrix operations
+Facing | Camera Sensor orientation<sup><b>[1](#1)</b></sup> | Device natural orientation | Texture transforming matrix<sup><b>[2](#2)</b></sup> | Matrix operations
 -- | -- | -- | -- | --
- BACK |  `90` | `portrait` | <pre> 0.0, -1.0,  0.0,  1.0,<br/>-1.0,  0.0,  0.0,  1.0,<br/> 0.0,  0.0,  1.0,  0.0,<br/> 0.0,  0.0,  0.0,  1.0</pre> | <pre>Matrix.setIdentityM(matrix, 0);<br/>Matrix.translateM(matrix, 0, 1f, 1f, 0);<br/>Matrix.scaleM(matrix, 0, 1, -1, 1);<br/>Matrix.rotateM(matrix, 0, 90, 0, 0, 1);<sup><b>[3](#note3)</b></sup></pre>
+ BACK |  `90` | `portrait` | <pre> 0.0, -1.0,  0.0,  1.0,<br/>-1.0,  0.0,  0.0,  1.0,<br/> 0.0,  0.0,  1.0,  0.0,<br/> 0.0,  0.0,  0.0,  1.0</pre> | <pre>Matrix.setIdentityM(matrix, 0);<br/>Matrix.translateM(matrix, 0, 1f, 1f, 0);<br/>Matrix.scaleM(matrix, 0, 1, -1, 1);<br/>Matrix.rotateM(matrix, 0, 90, 0, 0, 1);<sup><b>[3](#3)</b></sup></pre>
 
 ![image](https://user-images.githubusercontent.com/1168857/216860327-05dfc92f-7e78-4338-9743-8f3a4f5ee707.png)
 
-Facing | Camera Sensor orientation<sup><b>[1](#note1)</b></sup> | Device natural orientation | SurfaceTexture transforming matrix<sup><b>[2](#note2)</b></sup> | Matrix operations
+Facing | Camera Sensor orientation<sup><b>[1](#1)</b></sup> | Device natural orientation | SurfaceTexture transforming matrix<sup><b>[2](#2)</b></sup> | Matrix operations
 -- | -- | -- | -- | --
-FRONT | `270` | `portrait` | <pre> 0.0,  1.0,  0.0,  0.0,<br/>-1.0,  0.0,  0.0,  1.0,<br/> 0.0,  0.0,  1.0,  0.0,<br/> 0.0,  0.0,  0.0,  1.0</pre> | <pre>Matrix.setIdentityM(matrix, 0);<br/>Matrix.translateM(matrix, 0, 0, 1, 0);<br/>Matrix.rotateM(matrix, 0, 270, 0, 0, 1);<sup><b>[3](#note3)</b></sup></pre>
+FRONT | `270` | `portrait` | <pre> 0.0,  1.0,  0.0,  0.0,<br/>-1.0,  0.0,  0.0,  1.0,<br/> 0.0,  0.0,  1.0,  0.0,<br/> 0.0,  0.0,  0.0,  1.0</pre> | <pre>Matrix.setIdentityM(matrix, 0);<br/>Matrix.translateM(matrix, 0, 0, 1, 0);<br/>Matrix.rotateM(matrix, 0, 270, 0, 0, 1);<sup><b>[3](#3)</b></sup></pre>
 
 ![image](https://user-images.githubusercontent.com/1168857/216862243-53b2e951-126b-4cf8-9497-feed0148ccc4.png)
 
-Facing | Camera Sensor orientation<sup><b>[1](#note1)</b></sup> | Device natural orientation | SurfaceTexture transforming matrix<sup><b>[2](#note2)</b></sup> | Matrix operations
+Facing | Camera Sensor orientation<sup><b>[1](#1)</b></sup> | Device natural orientation | SurfaceTexture transforming matrix<sup><b>[2](#2)</b></sup> | Matrix operations
 -- | -- | -- | -- | --
  BACK |   `0` | `landscape` | TODO | TODO
 
-Facing | Camera Sensor orientation<sup><b>1</b></sup> | Device natural orientation | SurfaceTexture transforming matrix<sup><b>2</b></sup> | Matrix operations
+Facing | Camera Sensor orientation<sup><b>[1](#1)</b></sup> | Device natural orientation | SurfaceTexture transforming matrix<sup><b>[2](#2)</b></sup> | Matrix operations
 -- | -- | -- | -- | --
 FRONT | `180` | `landscape` | TODO | TODO
 
-<a id="note-1"/>
 
-#### 1
+***
 
-According to [Android 10 Compatibility Definition 7.5.5 Camera Orientation⁠](https://source.android.com/compatibility/android-cdd#7_5_5_camera_orientation), front and rear-facing cameras "**MUST be oriented so that the long dimension of the camera aligns with the screen’s long dimension.**".
 
-<sup><b>2</b></sup> The matrix is stored in **column-major** order so that it may be passed directly to OpenGL ES via the `glLoadMatrixf` or `glUniformMatrix4fv` functions.
+[1]: According to [Android 10 Compatibility Definition 7.5.5 Camera Orientation⁠](https://source.android.com/compatibility/android-cdd#7_5_5_camera_orientation), front and rear-facing cameras "**MUST be oriented so that the long dimension of the camera aligns with the screen’s long dimension.**".
 
-<sup><b>3</b></sup> If you **look from the positive end towards the origin of the axis** the **positive rotation is counter-clockwise**.
+[2]: The matrix is stored in **column-major** order so that it may be passed directly to OpenGL ES via the `glLoadMatrixf` or `glUniformMatrix4fv` functions.
+
+[3]: If you **look from the positive end towards the origin of the axis** the **positive rotation is counter-clockwise**.
 
 ![image](https://user-images.githubusercontent.com/1168857/215743634-0e5135fb-9da3-4c0b-a5bf-dec98039b2d4.png)
