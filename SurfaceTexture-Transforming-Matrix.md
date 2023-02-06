@@ -27,7 +27,7 @@ Remember that you are transforming the **texture coordinates**, not the **textur
 
 ## Examples
 
-Facing | Camera Sensor orientation<sup><b>[1](#note1)</b></sup> | Device natural orientation | SurfaceTexture transforming matrix<sup><b>[2](#note2)</b></sup> | Matrix operations
+Facing | Camera Sensor orientation<sup><b>[1](#note1)</b></sup> | Device natural orientation | Texture transforming matrix<sup><b>[2](#note2)</b></sup> | Matrix operations
 -- | -- | -- | -- | --
  BACK |  `90` | `portrait` | <pre> 0.0, -1.0,  0.0,  1.0,<br/>-1.0,  0.0,  0.0,  1.0,<br/> 0.0,  0.0,  1.0,  0.0,<br/> 0.0,  0.0,  0.0,  1.0</pre> | <pre>Matrix.setIdentityM(matrix, 0);<br/>Matrix.translateM(matrix, 0, 1f, 1f, 0);<br/>Matrix.scaleM(matrix, 0, 1, -1, 1);<br/>Matrix.rotateM(matrix, 0, 90, 0, 0, 1);<sup><b>[3](#note3)</b></sup></pre>
 
@@ -47,7 +47,7 @@ Facing | Camera Sensor orientation<sup><b>1</b></sup> | Device natural orientati
 -- | -- | -- | -- | --
 FRONT | `180` | `landscape` | TODO | TODO
 
-<a id="note-1"><sup><b>1</b></sup> According to [Android 10 Compatibility Definition 7.5.5 Camera Orientation⁠](https://source.android.com/compatibility/android-cdd#7_5_5_camera_orientation), front and rear-facing cameras "**MUST be oriented so that the long dimension of the camera aligns with the screen’s long dimension.**".</a>
+<a id="note-1"/><sup><b>1</b></sup> According to [Android 10 Compatibility Definition 7.5.5 Camera Orientation⁠](https://source.android.com/compatibility/android-cdd#7_5_5_camera_orientation), front and rear-facing cameras "**MUST be oriented so that the long dimension of the camera aligns with the screen’s long dimension.**".
 
 <sup><b>2</b></sup> The matrix is stored in **column-major** order so that it may be passed directly to OpenGL ES via the `glLoadMatrixf` or `glUniformMatrix4fv` functions.
 
