@@ -47,7 +47,11 @@ Facing | Camera Sensor orientation<sup><b>1</b></sup> | Device natural orientati
 -- | -- | -- | -- | --
 FRONT | `180` | `landscape` | TODO | TODO
 
-<a id="note-1"/><sup><b>1</b></sup> According to [Android 10 Compatibility Definition 7.5.5 Camera Orientation⁠](https://source.android.com/compatibility/android-cdd#7_5_5_camera_orientation), front and rear-facing cameras "**MUST be oriented so that the long dimension of the camera aligns with the screen’s long dimension.**".
+<a id="note-1"/>
+
+#### 1
+
+According to [Android 10 Compatibility Definition 7.5.5 Camera Orientation⁠](https://source.android.com/compatibility/android-cdd#7_5_5_camera_orientation), front and rear-facing cameras "**MUST be oriented so that the long dimension of the camera aligns with the screen’s long dimension.**".
 
 <sup><b>2</b></sup> The matrix is stored in **column-major** order so that it may be passed directly to OpenGL ES via the `glLoadMatrixf` or `glUniformMatrix4fv` functions.
 
