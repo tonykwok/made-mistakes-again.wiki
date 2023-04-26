@@ -54,3 +54,103 @@ The following table shows the inverse formulas to obtain the original gamma-corr
 |scRGB 	 | `L = L'` |
 | SMPTE 240M |	`L = L'/4.0`, for `L' < 0.0913` |
 |            | `L= ((L' + 0.1115)/1.1115)^1/0.45`, for `L' >= 0.0913` |
+
+```C
+namespace MediaInfoLib
+{
+
+#include "ZenLib/Conf.h"
+using namespace ZenLib;
+
+//---------------------------------------------------------------------------
+extern const char* Mpegv_colour_primaries(int8u colour_primaries)
+{
+    switch (colour_primaries)
+    {
+        case  1 : return "BT.709";
+        case  4 : return "BT.470 System M";
+        case  5 : return "BT.601 PAL";
+        case  6 : return "BT.601 NTSC";
+        case  7 : return "SMPTE 240M"; //Same as BT.601 NTSC
+        case  8 : return "Generic film";
+        case  9 : return "BT.2020";                                     //Added in HEVC
+        case 10 : return "XYZ";                                         //Added in HEVC 2014
+        case 11 : return "DCI P3";                                      //Added in HEVC 2016
+        case 12 : return "Display P3";                                  //Added in HEVC 2016
+        case 22 : return "EBU Tech 3213";                               //Added in HEVC 2016
+        default : return "";
+    }
+}
+
+//---------------------------------------------------------------------------
+extern const char* Mpegv_transfer_characteristics(int8u transfer_characteristics)
+{
+    switch (transfer_characteristics)
+    {
+        case  1 : return "BT.709"; //Same as BT.601
+        case  4 : return "BT.470 System M";
+        case  5 : return "BT.470 System B/G";
+        case  6 : return "BT.601";
+        case  7 : return "SMPTE 240M";
+        case  8 : return "Linear";
+        case  9 : return "Logarithmic (100:1)";                         //Added in MPEG-4 Visual
+        case 10 : return "Logarithmic (316.22777:1)";                   //Added in MPEG-4 Visual
+        case 11 : return "xvYCC";                                       //Added in AVC
+        case 12 : return "BT.1361";                                     //Added in AVC
+        case 13 : return "sRGB/sYCC";                                   //Added in HEVC
+        case 14 : return "BT.2020 (10-bit)"; //Same a BT.601            //Added in HEVC, 10/12-bit difference is in ISO 23001-8
+        case 15 : return "BT.2020 (12-bit)"; //Same a BT.601            //Added in HEVC, 10/12-bit difference is in ISO 23001-8
+        case 16 : return "PQ";                                          //Added in HEVC 2015
+        case 17 : return "SMPTE 428M";                                  //Added in HEVC 2015
+        case 18 : return "HLG";                                         //Added in HEVC 2016
+        default : return "";
+    }
+}
+
+//---------------------------------------------------------------------------
+extern const char* Mpegv_matrix_coefficients(int8u matrix_coefficients)
+{
+    switch (matrix_coefficients)
+    {
+        case  0 : return "Identity";                                    //Added in AVC
+        case  1 : return "BT.709";
+        case  4 : return "FCC 73.682";
+        case  5 : return "BT.470 System B/G";
+        case  6 : return "BT.601"; //Same as BT.470 System B/G
+        case  7 : return "SMPTE 240M";
+        case  8 : return "YCgCo";                                       //Added in AVC
+        case  9 : return "BT.2020 non-constant";                        //Added in HEVC
+        case 10 : return "BT.2020 constant";                            //Added in HEVC
+        case 11 : return "Y'D'zD'x";                                    //Added in HEVC 2016
+        case 12 : return "Chromaticity-derived non-constant";           //Added in HEVC 2016
+        case 13 : return "Chromaticity-derived constant";               //Added in HEVC 2016
+        case 14 : return "ICtCp";                                       //Added in HEVC 2016
+        default : return "";
+    }
+}
+
+//---------------------------------------------------------------------------
+extern const char* Mpegv_matrix_coefficients_ColorSpace(int8u matrix_coefficients)
+{
+    switch (matrix_coefficients)
+    {
+        case  0 :
+                  return "RGB";
+        case  1 :
+        case  4 :
+        case  5 :
+        case  6 :
+        case  7 :
+        case  8 :
+        case  9 :
+        case 10 :
+        case 11 :
+        case 12 :
+        case 14 :
+                  return "YUV";
+        default : return "";
+    }
+}
+
+} //NameSpace
+```
