@@ -1,0 +1,24 @@
+
+# The global picture
+
+To transform the coordinates from one space to the next coordinate space we'll use several transformation matrices of which the most important are the **model**, **view** and **projection** matrix. Our vertex coordinates first start in **local space** as **local coordinates** and are then further processed to **world coordinates**, **view coordinates**, **clip coordinates** and eventually end up as **screen coordinates**. The following image displays the process and shows what each transformation does: 
+
+![image](https://github.com/tonykwok/made-mistakes-again/assets/1168857/a67accef-e370-458b-bd8a-25c312e9b6a3)
+
+Figure 1: Different spaces in the graphic pipeline.
+Source: Adapt from [1] https://learnopengl.com/Getting-started/Coordinate-Systems
+
+1. Local coordinates are the coordinates of your object relative to its local origin; they're the coordinates your object begins in.
+
+2. The next step is to transform the local coordinates to world-space coordinates which are coordinates in respect of a larger world. These coordinates are relative to some global origin of the world, together with many other objects also placed relative to this world's origin.
+
+3. Next we transform the world coordinates to view-space coordinates in such a way that each coordinate is as seen from the camera or viewer's point of view.
+
+4. After the coordinates are in view space we want to project them to clip coordinates. Clip coordinates are processed to the **`-1.0`** and **`1.0`** range and determine which vertices will end up on the screen. Projection to clip-space coordinates can add perspective if using perspective projection.
+
+5. And lastly we transform the clip coordinates to screen coordinates in a process we call **viewport transform** that transforms the coordinates from **`-1.0`** and **`1.0`** to the coordinate range defined by **`glViewport`**. The resulting coordinates are then sent to the rasterizer to turn them into fragments.
+
+-----------
+
+
+
