@@ -1,4 +1,4 @@
-# C
+### Build `callstackhelper.so`
 
 1. Create a folder and name it `callstackhelper`
 
@@ -72,7 +72,7 @@ cc_library_shared{
 }
 ```
 
-5. Demo
+### Usecase: C
 
 ```CPP
 #include <stdio.h>
@@ -123,7 +123,7 @@ int __blabla(const char* key, const char* value) {
 
 ```
 
-# CPP
+### Usecase: CPP
 
 1. Add dependencies into the corresponding `Android.bp` file:
 
