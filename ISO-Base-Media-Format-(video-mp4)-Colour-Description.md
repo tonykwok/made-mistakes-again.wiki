@@ -35,7 +35,8 @@
 10A0D46          seq_parameter_set (23 bytes)
 10A0D46           sequenceParameterSetLength:   21 (0x0015)
 -------
-+ 1
++ 1 
+(csd-0)
 10A0D48           nal_ref_idc:                  3 (0x3) - (2 bits)
 10A0D48           nal_unit_type:                7 (0x7) - (5 bits)
 -------
