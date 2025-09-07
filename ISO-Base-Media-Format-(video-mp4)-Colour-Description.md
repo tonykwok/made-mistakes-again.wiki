@@ -55,7 +55,7 @@
 + 1
 10A0D4B           level_idc:                    41 (0x29) - (8 bits)
 -------
-+ ?
++ 8
 10A0D4C           seq_parameter_set_id:         0 (0x0)
 10A0D4C           high profile specific (1 bytes)
 10A0D4C            chroma_format_idc:           1 (0x1) - 4:2:0
